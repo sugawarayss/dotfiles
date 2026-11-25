@@ -28,6 +28,7 @@
   },
   "filesystem": {
     "allow": [
+      "$HOME/.trail", // trail CLIの状態(repos/<repo>/notes・runs・sessions等)。trail noteが書き込む
       "$HOME/.cache/mise", // miseのツール別キャッシュ。書き込みが必要
       // miseのtrust状態。未trustのmise.tomlを自動trustする際に書き込みが必要
       // (claude-codeプロファイル側の実測で確認済み)。

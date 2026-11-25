@@ -41,6 +41,8 @@
       "~/Library/Application Support/tuicr",
       "$HOME/.local/share/gwm",
       "$HOME/.config/ponytail",
+      // trail CLIの状態(repos/<repo>/notes・runs・sessions等)。trail noteが書き込む
+      "$HOME/.trail",
       "~/Library/Caches/claude-cli-nodejs/-Users-sugawarayss-PROJECTS-sugawarayss-dotfiles/mcp-logs-chrome-devtools",
       "~/Library/Caches/claude-cli-nodejs/-Users-sugawarayss-PROJECTS-sugawarayss-dotfiles/mcp-logs-context7",
       "~/Library/Caches/claude-cli-nodejs/-Users-sugawarayss-PROJECTS-sugawarayss-dotfiles/mcp-logs-github",
@@ -76,7 +78,9 @@
     "write_file": [],
     "unix_socket": [
       "~/.config/herdr/herdr.sock",
-      "~/Library/Application Support/rex/server.sock"
+      "~/Library/Application Support/rex/server.sock",
+      // ardia CLIの制御接続先。ディレクトリ全体のreadは閲覧履歴(session.json等)まで見えるため、ソケットだけ許可する
+      "~/Library/Application Support/com.ardia.browser/ArdiaControl.sock"
     ],
     "unix_socket_bind": [],
     "unix_socket_dir": [],
