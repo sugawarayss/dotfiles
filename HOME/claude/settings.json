@@ -38,6 +38,7 @@
       "Bash(mkdir:*)",
       "Bash(node --version)",
       "Bash(obsidian:*)",
+      "Bash(open \"shottr://*)",
       "Bash(pnpm run:*)",
       "Bash(pnpm install:*)",
       "Bash(pnpm --version)",
