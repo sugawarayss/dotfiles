@@ -19,4 +19,5 @@ frontmatter に `disable-model-invocation: true` が明記され、モデルか�
 - [outdated-report](./outdated-report/SKILL.md) - `brew outdated`/`mise outdated` の更新候補について変更点を調べ、解説とアップグレード推奨度を出力する。
 - [review-local](./review-local/SKILL.md) - ローカルブランチとベースブランチのdiffを正確性・バグ観点でレビューし、critにインラインコメントとして投稿する。
 - [review-pr](./review-pr/SKILL.md) - プルリクエストの品質・セキュリティ・パフォーマンス・テスト・ドキュメントをレビューする。
+- [shottr](./shottr/SKILL.md) - Shottr の URL スキームでスクリーンショットを撮り（保存のみ: `then=save` / 人が編集: `then=edit`）、保存された画像を読む。既存の画像やクリップボードの画像をエディタで開くこともできる。
 - [security-checklist](./security-checklist/SKILL.md) - 認証・入力・シークレット・API追加時のセキュリティチェックリストと実装パターン集。
