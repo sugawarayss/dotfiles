@@ -95,6 +95,7 @@ antigravity-cli = "latest"
 "npm:@trailhq/trail-code" = "latest"
 "npm:deepsec" = "latest"
 "npm:impeccable" = "latest"
+"github:itsthecsguy/ratchet" = "latest"
 
 [settings]
 # .python-versionファイルを使用してPythonのバージョンを管理する場合、miseもそれに従う
