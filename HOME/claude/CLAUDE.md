@@ -47,6 +47,13 @@
 
 `/tmp`（`/private/tmp`含む）配下に作成した検証用ディレクトリ・ファイルの削除に限っては、`~/.claude/bin/rm-tmp` が使える（`rm` のラッパーで、対象パスが `/tmp` 配下でなければ拒否する）。それ以外のパスの削除は引き続きユーザー確認が必要。
 
+### 長い本文をBashに埋め込まない
+
+日本語やMarkdownを含む長い本文（目安: 1KB超。コミットメッセージ・PR/issue本文・レビューコメント・スクリプトなど）を、heredoc（特に `"$(cat <<'EOF' ... EOF)"` のコマンド置換）や引用符でBashコマンドに埋め込まない。Claude Code が実行前にCPU 100%で数分〜数十分フリーズする。
+
+- 本文は `Write` ツールでスクラッチパッドのファイルに書き、ファイル渡しのオプションで渡す（`git commit -F <file>`、`gh pr create --body-file <file>`、`crit comment --json --file <file>`、`python3 <file>` など）。
+- ファイル渡しの手段がないコマンドだけ、短いBashで `"$(< <file>)"` のように読み込んで渡す。
+
 ## コミュニケーションの好み
 
 - 簡潔・直接的な応答を優先する（[design_principles](./rules/design_principles.md) のKISSと同じ考え方）。
