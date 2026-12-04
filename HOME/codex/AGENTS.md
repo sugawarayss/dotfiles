@@ -113,8 +113,8 @@ Skill内のパス条件に一致する参照をすべて読み、対象ファイ
 - Obsidian vault操作: `obsidian` CLI（vault名 `obsidian_notes`）
 - プランレビュー: `crit`（`/crit` スキル経由。critセッションがなければ起動する）。
   起動時は `--no-open` を付け、レビューURLを
-  `ardia tabs open "<url>" --activate` でArdiaの前面タブに開く。
-  Ardiaに接続できず失敗した場合は、URLをユーザーに伝える。
+  `rex split -b "$REX_BLOCK" --ratio 60 -- leaf browser --overlay "<url>"` でRexの右ペインに開く。
+  Rex外（`$REX_BLOCK` 未設定）や失敗した場合は、URLをユーザーに伝える。
 - コード差分レビュー: `crit`（Claude側の `review-local`／`execute-plan-and-pr` スキルで運用）。
   `crit --base-branch <base>` で起動し、ユーザーが Finish Review を押したら自動継続する。
 - PRレビュー: `crit`（Claude側の `review-pr` スキル経由）。`crit --pr <PR>` で起動し、

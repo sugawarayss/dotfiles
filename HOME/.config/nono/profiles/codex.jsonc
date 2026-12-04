@@ -82,8 +82,10 @@
       // tirith-gatewayのMCPサーバーが読む設定ファイル
       "$HOME/.config/tirith",
       // ardia CLIの実体(~/.local/bin/ardiaはここへのシンボリックリンク)。
-      // crit のレビューURLを ardia tabs open でArdiaの前面タブに開くために必要。
+      // ardia スキルでユーザーのブラウザを操作するために必要。
       "~/Library/Application Support/Ardia",
+      // rex CLIの実体。crit のレビューURLを rex split で leaf browser のペインに開くために必要。
+      "~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex",
       // execute-plan-and-pr内で実装を担当するcodexエージェントが、グローバルCLAUDE.mdが
       // 参照する ~/.claude/rules/*.md 等(実体はdotfiles配下、~/.claude直下からの
       // シンボリックリンク経由)を読めない不具合の原因箇所。nono whyでのパス文字列マッチでは
@@ -108,7 +110,8 @@
     // AF_UNIXソケットのconnect()はfilesystem.read/allowの読み取り権限だけではカバーされず、
     // 専用の許可が必要(claude-codeプロファイル側の実測で確認済み)。herdrはCLIからherdr.sockに
     // 接続するだけでbindはしないため、bind不要のunix_socketで足りる。
-    "unix_socket": ["~/.config/herdr/herdr.sock"],
+    // rex CLIもrexサーバーのソケットに接続するだけ(leafはrexサーバー側で起動するためサンドボックス外)。
+    "unix_socket": ["~/.config/herdr/herdr.sock", "~/Library/Application Support/rex/server.sock"],
     "deny": [
       // gh CLIの設定/トークン保存先($HOME/.config/gh)は以前ここでdenyしていたが、
       // denyしたままだとgh自身がhosts.yml/config.ymlを読めず認証エラーになり、
