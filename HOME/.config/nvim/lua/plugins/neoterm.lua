@@ -1,11 +1,3 @@
--- TUIツールは画面全体で使うため、全画面で開いてから実行する
--- NOTE: neotermのウィンドウが既に開いている場合はその位置のまま実行される
-local function run_fullscreen(command)
-  local neoterm = require("neoterm")
-  neoterm.open({ position = "fullscreen" })
-  neoterm.run(command, { clear = false })
-end
-
 return {
   "itmecho/neoterm.nvim",
   cond = function()
@@ -62,22 +54,6 @@ return {
         end,
         mode = "n",
         desc = "[Neoterm] ターミナルウィンドウ(フルスクリーン)",
-      },
-      {
-        "<leader>gq",
-        function()
-          run_fullscreen("lazysql")
-        end,
-        mode = "n",
-        desc = "[Neoterm] Lazysqlを起動",
-      },
-      {
-        "<leader>gs",
-        function()
-          run_fullscreen("slumber")
-        end,
-        mode = "n",
-        desc = "[Neoterm] Slumber(HTTPクライアント)を起動",
       },
       {
         "<F3><F3>",
