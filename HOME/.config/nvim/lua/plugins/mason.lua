@@ -98,8 +98,6 @@ local diagnostics = {
   "biome",
   -- lua
   "luacheck",
-  -- dart
-  "dcm",
   -- Go
   "staticcheck",
   -- markdown

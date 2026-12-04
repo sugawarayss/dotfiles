@@ -20,7 +20,7 @@ return {
       terraform = { "terraform_fmt" },
       yaml = { "yamlfmt" },
       yaml_github = { "yamlfmt" },
-      dart = { "dcm_fix", "dcm_format" },
+      dart = { "dart_format" },
       go = { "gofumpt", "goimports" },
       -- ["*"] = { "codespell" },
       ["_"] = { "trim_whitespace" },
