@@ -349,35 +349,35 @@ return {
         end
         require("flash").jump()
       end,
-      desc = "Flash - 入力にマッチするラベルにジャンプ",
+      desc = "[Flash] 入力にマッチするラベルにジャンプ",
     },
     {
       "<Leader>w",
       function()
         jump_to_word(true, false)
       end,
-      desc = "Flash - 単語単位で先頭にジャンプ",
+      desc = "[Flash] 単語単位で先頭にジャンプ",
     },
     {
       "<Leader>b",
       function()
         jump_to_word(false, false)
       end,
-      desc = "Flash - カーソル以前の単語単位で先頭にジャンプ",
+      desc = "[Flash] カーソル以前の単語単位で先頭にジャンプ",
     },
     {
       "<Leader>e",
       function()
         jump_to_word(true, true)
       end,
-      desc = "Flash - 単語単位で末尾にジャンプ",
+      desc = "[Flash] 単語単位で末尾にジャンプ",
     },
     {
       "<Leader>ge",
       function()
         jump_to_word(false, true)
       end,
-      desc = "Flash - カーソル以前の単語単位で末尾にジャンプ",
+      desc = "[Flash] カーソル以前の単語単位で末尾にジャンプ",
     },
     {
       "S",
@@ -390,7 +390,7 @@ return {
           },
         })
       end,
-      desc = "Flash - カーソル位置のtreesitterノードを選択",
+      desc = "[Flash] カーソル位置のtreesitterノードを選択",
     },
     {
       "<M-s>",
@@ -398,7 +398,7 @@ return {
       function()
         require("flash").treesitter_search()
       end,
-      desc = "Flash - Treesitter Search",
+      desc = "[Flash] Treesitter Search",
     },
   },
 }
