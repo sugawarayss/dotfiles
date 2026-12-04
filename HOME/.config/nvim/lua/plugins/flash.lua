@@ -1,4 +1,91 @@
 --  treesitterを使ってジャンプできるようにするプラグイン
+
+-- 文字を入力せず、画面内の単語の先頭/末尾すべてにラベルを出してジャンプする（hop.nvim の hint_words 相当）
+-- flash のラベルは1文字なので、候補がラベル数を超えるときは README の「2-char jump」を元に、
+-- 遠い候補だけ2文字ラベル（1文字目で絞り込み → 2文字目で決定）にする
+local function format_word_label(opts)
+  if not opts.match.label2 then
+    return { { opts.match.label1, "FlashLabel" } }
+  end
+  return { { opts.match.label1, "FlashMatch" }, { opts.match.label2, "FlashLabel" } }
+end
+
+-- hop.nvim（perm.lua の TrieBacktrackFilling）と同じ並びのラベル列を、近い候補から順に count 個返す。
+-- 1文字ラベルと2文字ラベルの1文字目が重なると打ち分けられないため、末尾のラベルから必要な数だけ
+-- 2文字ラベルの1文字目に回す。最初の1文字目だけ2文字目が途中までで、残りは全ラベル分埋まる。
+-- shortcut: hop は 3文字以上にも伸びるが、ここは2文字まで（候補 #labels^2 個まで）。画面内の単語数なら足りる
+local function hop_label_sequences(labels, count)
+  local n = #labels
+  count = math.min(count, n * n)
+  local prefix_count = math.max(0, math.ceil((count - n) / (n - 1)))
+  local single_count = math.min(count, n - prefix_count)
+  local sequences = {}
+  for i = 1, single_count do
+    sequences[#sequences + 1] = { labels[i] }
+  end
+  local first_prefix_children = count - single_count - math.max(0, prefix_count - 1) * n
+  for p = 1, prefix_count do
+    for c = 1, (p == 1 and first_prefix_children or n) do
+      sequences[#sequences + 1] = { labels[single_count + p], labels[c] }
+    end
+  end
+  return sequences
+end
+
+local function jump_to_word(forward, word_end)
+  local flash = require("flash")
+  local cursor = vim.api.nvim_win_get_cursor(0)
+  flash.jump({
+    -- hop の設定と同じ並び。末尾ほど2文字ラベルの1文字目に回るので、押しやすい f / j を最後に置く
+    labels = "asdghklqwertyuiopzxcvbnmfj",
+    pattern = word_end and [[\w\>]] or [[\<\w]],
+    search = { mode = "search", max_length = 0, forward = forward, wrap = false, multi_window = false },
+    label = { after = { 0, 0 }, uppercase = false, format = format_word_label },
+    -- hop と同じく、カーソル位置そのものは候補から外す（外さないと最寄りのラベルがその場に付く）
+    matcher = function(win, state, opts)
+      return vim.tbl_filter(function(match)
+        return not (match.pos[1] == cursor[1] and match.pos[2] == cursor[2])
+      end, require("flash.search").new(win, state):get(opts))
+    end,
+    labeler = function(matches, state)
+      -- 既定のラベラーと同じく、カーソルに近い候補から短い/先頭のラベルを割り当てる
+      local function distance(match)
+        return math.abs((match.pos[1] - cursor[1]) * vim.go.columns + (match.pos[2] - cursor[2]))
+      end
+      table.sort(matches, function(a, b)
+        return distance(a) < distance(b)
+      end)
+      for index, sequence in ipairs(hop_label_sequences(state:labels(), #matches)) do
+        matches[index].label1, matches[index].label2 = sequence[1], sequence[2]
+        matches[index].label = sequence[1]
+      end
+    end,
+    action = function(match, state)
+      if not match.label2 then
+        require("flash.jump").jump(match, state)
+        require("flash.jump").on_jump(state)
+        return
+      end
+      state:hide()
+      flash.jump({
+        search = { max_length = 0 },
+        highlight = { matches = false },
+        label = { after = { 0, 0 }, format = format_word_label },
+        matcher = function(win)
+          return vim.tbl_filter(function(candidate)
+            return candidate.label == match.label and candidate.win == win
+          end, state.results)
+        end,
+        labeler = function(candidates)
+          for _, candidate in ipairs(candidates) do
+            candidate.label = candidate.label2
+          end
+        end,
+      })
+    end,
+  })
+end
+
 return {
   "folke/flash.nvim",
   event = "VeryLazy",
@@ -263,6 +350,34 @@ return {
         require("flash").jump()
       end,
       desc = "Flash - 入力にマッチするラベルにジャンプ",
+    },
+    {
+      "<Leader>w",
+      function()
+        jump_to_word(true, false)
+      end,
+      desc = "Flash - 単語単位で先頭にジャンプ",
+    },
+    {
+      "<Leader>b",
+      function()
+        jump_to_word(false, false)
+      end,
+      desc = "Flash - カーソル以前の単語単位で先頭にジャンプ",
+    },
+    {
+      "<Leader>e",
+      function()
+        jump_to_word(true, true)
+      end,
+      desc = "Flash - 単語単位で末尾にジャンプ",
+    },
+    {
+      "<Leader>ge",
+      function()
+        jump_to_word(false, true)
+      end,
+      desc = "Flash - カーソル以前の単語単位で末尾にジャンプ",
     },
     {
       "S",
