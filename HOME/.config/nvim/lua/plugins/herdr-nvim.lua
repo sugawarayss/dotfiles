@@ -1,5 +1,6 @@
 return {
   "ChmaraX/herdr-nvim",
+  enabled = false,
   lazy = false,
   config = function()
     require("herdr-nvim").setup({

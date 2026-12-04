@@ -69,7 +69,19 @@ return {
             { "lsp-status", icons = { active = "󰫹󰬀󰫽", inactive = "󰫹󰬀󰫽" } },
             "diagnostics",
           },
-          lualine_c = { { "filename", path = 1 }, "location", require("herdr-nvim").statusline },
+          lualine_c = {
+            { "filename", path = 1 },
+            "location",
+            -- herdr-nvim を無効化（enabled = false）していても lualine が起動できるようにする
+            {
+              function()
+                return require("herdr-nvim").statusline()
+              end,
+              cond = function()
+                return pcall(require, "herdr-nvim")
+              end,
+            },
+          },
           -- CodeCompanion の進捗を lualine で表示する場合
           lualine_x = {
             -- マクロの記録中の表示
