@@ -1,5 +1,12 @@
 -- * コマンドを便利にするプラグイン
-local ok, hlslens = pcall(require, "hlslens")
+-- 起動時に require すると hlslens の遅延読み込みが効かなくなるため、キー押下時に読む
+local function start_hlslens()
+  local ok, hlslens = pcall(require, "hlslens")
+  -- vscodeの場合、hlslensを無効にしているので、有効時のみstartを呼び出す
+  if ok then
+    hlslens.start()
+  end
+end
 return {
   {
     "rapan931/lasterisk.nvim",
@@ -11,10 +18,7 @@ return {
           "*",
           function()
             require("lasterisk").search({ silent = true })
-            if ok then
-              -- vscodeの場合、hlslensを無効にしているので、有効時のみstartを呼び出す
-              hlslens.start()
-            end
+            start_hlslens()
           end,
           mode = "n",
           desc = "[Lasterisk] カーソル位置の単語を検索してハイライト",
@@ -23,10 +27,7 @@ return {
           "g*",
           function()
             require("lasterisk").search({ is_whole = false, silent = true })
-            if ok then
-              -- vscodeの場合、hlslensを無効にしているので、有効時のみstartを呼び出す
-              hlslens.start()
-            end
+            start_hlslens()
           end,
           mode = { "n", "x" },
           desc = "[Lasterisk] 単語区切りせずにカーソル位置の単語を検索してハイライト",

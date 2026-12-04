@@ -1,6 +1,6 @@
 return {
   "nvim-tree/nvim-web-devicons",
-  lazy = false,
+  lazy = true,
   config = function()
     local palette = require("kanagawa.colors").setup().theme
     require("nvim-web-devicons").setup({

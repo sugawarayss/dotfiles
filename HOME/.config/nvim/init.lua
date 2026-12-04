@@ -26,5 +26,11 @@ require("lazy").setup("plugins", {
   ui = {
     border = "double",
   },
+  performance = {
+    rtp = {
+      -- % ジャンプは vim-matchup が担うため、同梱の matchit は読まない
+      disabled_plugins = { "matchit" },
+    },
+  },
 })
 require("vscode_keymap")
