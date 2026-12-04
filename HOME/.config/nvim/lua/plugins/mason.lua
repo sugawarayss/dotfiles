@@ -29,8 +29,6 @@ local lsp_servers = {
   "biome",
   -- lua
   "lua_ls",
-  -- deno
-  -- "denols",
   -- php
   "intelephense",
   "laravel_ls",
@@ -226,6 +224,10 @@ return {
       vim.lsp.enable("dartls")
       -- mise lsp（設定は after/lsp/mise.lua）
       vim.lsp.enable("mise")
+      -- deno（mise で入れた deno を使うため mason は通さない）。ts_ls との使い分けは nvim-lspconfig の
+      -- root_dir に任せる: deno.json / deno.jsonc / deno.lock が package manager の lock より近ければ denols、
+      -- そうでなければ ts_ls が付く（どちらも無い単体の .ts ファイルは ts_ls）
+      vim.lsp.enable("denols")
     end,
   },
   {
