@@ -1,0 +1,33 @@
+# Tirith security policy（個人用。`tirith policy init --template individual`（0.5.0）を元に調整）
+# Documentation: https://tirith.dev/docs/policy
+# 配置先: ~/.config/tirith/policy.yaml（mise bootstrap でこのファイルへsymlinkする）
+# ~/.config/tirith/ 自体はリンクしない。gateway*.yaml など tirith が実行時に書くファイルがあるため
+# 確認: `tirith policy validate` / `tirith policy test '<command>'`
+
+# tirith 内部エラー時に許可する（"open"）かブロックする（"closed"）か
+fail_mode: open
+
+# 検出感度 1〜4。1〜2 は Medium 以上のみ表示
+paranoia: 1
+
+# 対話シェルでは `TIRITH=0 <command>` でバイパスできる（mise.run 等の既知のインストーラ用）
+allow_bypass_env: true
+# 非対話（Claude Code / Codex などのエージェント）からはバイパスさせない
+allow_bypass_env_noninteractive: false
+
+# warn は表示のみで確認を求めない。Claude Code の hook では warn は許可＋警告文の受け渡しになる
+strict_warn: false
+
+# ルール別の深刻度の上書き（下げることもできる）
+# 下げていないルールと理由（2026-12 時点の監査ログより）:
+#   confusable_text: エージェントのブロックの大半。全角英字（ａ, Ｏ 等）がASCIIに隣接すると発火する。
+#     ホモグリフ偽装の検出そのものなので下げず、長い日本語本文はファイル渡しで回避する（rules/git_workflow.md）
+#   analysis_incomplete: `for ...; do x=$(...)` やチルダ表記のスクリプトパスで発火する（HIGH=ブロック）。
+#     MEDIUM にすると warn になりエージェントがそのまま実行できるが、中身を解析できないコマンドを通すことになるため据え置く
+severity_overrides:
+  shortened_url: HIGH
+
+# 常時許可/拒否するURL・ホスト。allowlist はパイプ実行（curl | sh）の検出まで消えるため、
+# 127.0.0.1 などを入れない（`--hostname 127.0.0.1` の raw_ip_url 警告は allowlist では消えない）
+allowlist: []
+blocklist: []

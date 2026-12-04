@@ -42,6 +42,8 @@
 "~/.config/tuicr" = { source = "../../tuicr" }
 "~/.config/herdr" = { source = "../../herdr" }
 "~/.config/nono/profiles" = { source = "../../nono/profiles" }
+# ~/.config/tirith には tirith が実行時に書くgateway設定もあるため、ポリシーだけリンクする
+"~/.config/tirith/policy.yaml" = { source = "../../tirith/policy.yaml" }
 # terminal / editor
 "~/.config/ghostty" = { source = "../../ghostty" }
 "~/.config/wezterm" = { source = "../../wezterm" }
