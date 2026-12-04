@@ -36,6 +36,8 @@ local lsp_servers = {
   "laravel_ls",
   -- kotlin
   "kotlin_language_server",
+  -- C#
+  "csharp_ls",
   -- dockerfile | docker-compose
   "docker_language_server",
   -- yaml
