@@ -1,4 +1,4 @@
--- Rex config migrated from zellij, Herdr, Ghostty and iTerm2.
+-- Rex config migrated from Herdr, Ghostty and iTerm2.
 
 ------------------------------------------------------------------------
 -- Herdr (~/.config/herdr/config.toml), prefix ctrl+b
@@ -70,7 +70,7 @@ rex.bind("cmd+c", "pane.copy")
 rex.bind("cmd+v", "pane.paste")
 
 ------------------------------------------------------------------------
--- zellij (~/.config/zellij/config.kdl, clear-defaults=true)
+-- Modal keybinds (pane / tab / resize / move modes)
 ------------------------------------------------------------------------
 rex.action{
   name  = "then_normal",
@@ -82,17 +82,17 @@ rex.action{
   end,
 }
 
-local zellij_modes = { "pane", "tab", "resize", "move" }
+local modal_modes = { "pane", "tab", "resize", "move" }
 for _, mode in ipairs({ "pane", "tab", "move" }) do
   rex.mode(mode, { exclusive = true })
   rex.bind(mode .. "/enter", "client.mode.exit")
   rex.bind(mode .. "/esc", "client.mode.exit")
 end
 
--- shared_except "locked": no mode and every zellij mode
+-- no mode and every modal mode
 local function bind_shared(key, action, args, except_mode)
   rex.bind(key, action, args)
-  for _, mode in ipairs(zellij_modes) do
+  for _, mode in ipairs(modal_modes) do
     if mode ~= except_mode then rex.bind(mode .. "/" .. key, action, args) end
   end
 end

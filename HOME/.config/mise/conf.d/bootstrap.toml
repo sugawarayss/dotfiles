@@ -55,14 +55,12 @@
 # CLI tools
 "~/.npmrc" = { source = "../../../.npmrc" }
 "~/.config/yazi" = { source = "../../yazi" }
-"~/.config/lazysql" = { source = "../../lazysql" }
 "~/.config/lazydocker" = { source = "../../lazydocker" }
 "~/.config/yamllint" = { source = "../../yamllint" }
 "~/.config/markdownlint" = { source = "../../markdownlint" }
 # macOS apps
 # Karabinerはファイル単位のsymlinkを書き換え時に実ファイルへ置き換えるため、ディレクトリごとリンクする
 "~/.config/karabiner" = { source = "../../karabiner" }
-"~/.config/glide" = { source = "../../glide" }
 # macSKK はsymlinkの辞書を読めないためコピーする（ユーザ辞書は tasks."bootstrap:skk" で初回のみコピー）
 "~/Library/Containers/net.mtgto.inputmethod.macSKK/Data/Documents/Dictionaries/SKK-JISYO.L" = { source = "../../../skkeleton/dictionary/SKK-JISYO.L", mode = "copy" }
 "~/Library/Containers/net.mtgto.inputmethod.macSKK/Data/Documents/Dictionaries/SKK-JISYO.geo" = { source = "../../../skkeleton/dictionary/SKK-JISYO.geo", mode = "copy" }

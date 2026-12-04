@@ -22,23 +22,12 @@ if type "bat" >/dev/null 2>&1; then
 	alias catl='(){bat $1 -l $(bat -L | peco | cut -d ":" -f 1)}'
 fi
 
-# lsをlsdで上書き
-if type "lsd" >/dev/null 2>&1; then
-	alias oldls="/bin/ls"
-	alias ls='lsd --git'
-	alias la='lsd --all --header --size bytes --git --group-directories-first'
-	alias ll="lsd --long --header --size bytes --git --group-directories-first --date '+%Y-%m-%dT%H:%M:%S'"
-	alias lla="lsd --long --all --header --size bytes --git --group-directories-first --date '+%Y-%m-%dT%H:%M:%S'"
-	alias lt="lsd --tree"
-	alias ld="lsd --directory-only --tree --icon never"
-else
-	alias ls="ls -Gh"
-	alias la="ls -aGh"
-	alias ll="ls -lGh"
-	alias lla="ls -laGh"
-	alias lt="tree"
-	alias ld="tree -d"
-fi
+alias ls="ls -Gh"
+alias la="ls -aGh"
+alias ll="ls -lGh"
+alias lla="ls -laGh"
+alias lt="tree"
+alias ld="tree -d"
 
 # psをprocsで上書き
 if type "procs" >/dev/null 2>&1; then
@@ -92,7 +81,7 @@ fi
 
 if type "ghq" >/dev/null 2>&1; then
 	# ローカルにあるgitリポジトリを選択してpathに移動
-	alias repo='cd $(ghq list -p | fzf --height "50%" --border-label "Change Directory" --list-label "Ripositries of ghq" --preview-label "Directory Structure" --preview "lsd --tree --depth 2 --icon always {}" --prompt "Repository Name> ")'
+	alias repo='cd $(ghq list -p | fzf --height "50%" --border-label "Change Directory" --list-label "Ripositries of ghq" --preview-label "Directory Structure" --preview "eza --tree --level 2 --icons=always {}" --prompt "Repository Name> ")'
 fi
 
 if type "gh" > /dev/null 2>&1; then

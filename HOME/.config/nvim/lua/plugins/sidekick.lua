@@ -42,10 +42,6 @@ return {
         nav = nil,
       },
     },
-    mux = {
-      backend = "zellij",
-      enabled = true,
-    },
     prompts = {
       explain = "コードの解説",
       diagnostics = {

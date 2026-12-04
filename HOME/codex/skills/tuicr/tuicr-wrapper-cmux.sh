@@ -140,7 +140,7 @@ launch_tuicr_pane() {
   echo ""
   # ponytail: returns immediately — cmux has no tmux-style `wait-for`, and the
   # documented agent loop is polling `tuicr review comments` anyway. Add a FIFO
-  # handshake (as the zellij wrapper does) only if a blocking launch is needed.
+  # handshake only if a blocking launch is needed.
   log_info "Not waiting for exit. Read feedback with: tuicr review comments --repo $target_dir --session <slug>"
 }
 

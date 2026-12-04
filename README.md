@@ -82,13 +82,13 @@ mise bootstrap
 
 | 分類 | ツール |
 | --- | --- |
-| シェル | fish, starship, fzf, lsd |
-| ターミナル | ghostty, wezterm, rex, zellij, herdr |
+| シェル | fish, starship, fzf |
+| ターミナル | ghostty, wezterm, rex, herdr |
 | エディタ | nvim, zed, mcphub |
 | Git / GitHub | git, gh, gh-dash, lazygit, gwm, hunk, tuicr, pinact |
-| TUI ツール | yazi, lazydocker, lazysql, chawan |
+| TUI ツール | yazi, lazydocker |
 | Lint | markdownlint, yamllint |
-| macOS | karabiner, glide, borders |
+| macOS | karabiner |
 | AI エージェント関連 | nono（サンドボックス）, tirith |
 | ツール管理 | mise |
 
