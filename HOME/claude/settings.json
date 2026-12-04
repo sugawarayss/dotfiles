@@ -286,6 +286,10 @@
             "type": "command",
             "command": "node \"/Users/sugawarayss/.claude/helpers/graft-hooks.cjs\" pre-bash || exit 0",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "/Users/sugawarayss/.local/share/mise/shims/python3 \"$HOME/.claude/hooks/tirith-check.py\" || exit 2"
           }
         ]
       }

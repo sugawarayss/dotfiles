@@ -217,6 +217,7 @@ depends = [
   "bootstrap:claude-mcp",
   "bootstrap:claude-plugins",
   "bootstrap:crit",
+  "bootstrap:tirith",
   "bootstrap:herdr",
   "bootstrap:yazi",
   "bootstrap:skk",
@@ -261,6 +262,13 @@ done
 [tasks."bootstrap:crit"]
 description = "crit の claude-code 連携を設定"
 run = "! command -v crit >/dev/null || crit install claude-code"
+
+# settings.json の PreToolUse(Bash) フックが呼ぶ ~/.claude/hooks/tirith-check.py を生成する。
+# 無いと全Bashがブロックされる。通常の `tirith setup claude-code` は settings.json が
+# symlink だと書き換えを拒否して失敗するため、フックスクリプトだけ書く --update-configs を使う
+[tasks."bootstrap:tirith"]
+description = "tirith の Claude Code 用フックスクリプトを生成"
+run = "! command -v tirith >/dev/null || tirith setup claude-code --scope user --update-configs"
 
 # bootstrap からは呼ばない。新しいマシンで `mise run bootstrap:codex` を手動実行する
 [tasks."bootstrap:codex"]
