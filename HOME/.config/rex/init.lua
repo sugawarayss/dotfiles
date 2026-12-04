@@ -140,3 +140,10 @@ for key, dir in pairs({ left = "left", down = "down", up = "up", right = "right"
   rex.bind("move/" .. key, "pane.move", { direction = dir })
 end
 rex.bind("move/ctrl+h", "client.mode.exit")
+
+-- >>> leaf >>>
+-- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
+-- plugin: 98438837df986f12
+dofile("/Users/sugawarayss/.config/rex/plugins/leaf/init.lua").setup({ bin = { "/opt/homebrew/bin/leaf" } })
+-- open: diff classic
+-- <<< leaf <<<

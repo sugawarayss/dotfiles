@@ -1,0 +1,503 @@
+[reader]
+# 最大幅(default: 76)
+max_width = 100
+# 見出しを色付けして表示(default: false)
+colorful_markdown = true
+# リンクをラベルだけ表示するか(default: false)
+hide_link_urls = true
+
+[diff]
+# diffの表示スタイル "split"|"inline"
+layout = "split"
+# diffで長い行を折り返して表示するか(default: false)
+wrap = false
+# 開いたdiffを自動で更新するか(default: true)
+auto_refresh = true
+
+[outline]
+# アウトラインサイドバーの展開時サイズ 20-80  (default: 32)
+width = 40
+
+[plan]
+# ]、[でのブロックジャンプ先 "top"|"nearest"
+jump = "nearest"
+# スクロールで下限の余白行数
+scrolloff = 3
+
+# ---- キーバインド（`leaf config keys` の既定値。変更したい行だけコメントを外す。`action = []` で無効化）----
+# Reading a document
+# [keys.reader]
+# help = ["?", "/"]                            # list the keys
+# guide = ["!"]                                # how to highlight and draw
+# go_to_page = [":"]                           # go to a page by number
+# outline = ["t"]                              # outline beside the text
+# outline_window = ["T"]                       # outline over the text
+# bookmark = ["m"]                             # bookmark this page, or remove it
+# bookmarks = ["'"]                            # list the bookmarks
+# find = ["f", "F"]                            # find text
+# next_match = ["n"]                           # next match, while a search has one on the page
+# previous_match = ["N"]                       # previous match
+# quit = ["q"]                                 # quit
+# highlight = ["y"]                            # highlight the selection, or clear one
+# ask = ["@", "ctrl+enter"]                    # ask an agent about the selection
+# scroll_down = ["j", "down"]                  # scroll down a line
+# scroll_up = ["k", "up"]                      # scroll up a line
+# half_screen_down = ["ctrl+d"]                # half a screen down
+# half_screen_up = ["u", "ctrl+u"]             # half a screen up
+# screen_down = ["space", "pagedown"]          # a screen down
+# screen_up = ["b", "pageup"]                  # a screen up
+# next_page = ["l", "n", "right"]              # next page, or picture in the folder
+# previous_page = ["h", "p", "left"]           # previous page, or picture
+# link_back = ["H"]                            # back through followed links
+# link_forward = ["L"]                         # forward through followed links
+# first = ["g", "home"]                        # first page, or the top
+# last = ["G", "end"]                          # last page, or the bottom
+# images = ["i"]                               # original or painted images
+# look = ["o"]                                 # office documents: as designed or in the terminal's font
+# pen = ["d", "D"]                             # take the pen
+# eraser = ["e", "E"]                          # take the eraser
+# move_ink = ["v", "V"]                        # take the move tool, to pick and move ink
+# escape = ["esc"]                             # drop the tool, selection or search; quit when there is none
+# color_1 = ["1"]                              # yellow; paints the selection
+# color_2 = ["2"]                              # green
+# color_3 = ["3"]                              # blue
+# color_4 = ["4"]                              # pink
+# color_5 = ["5"]                              # purple
+# color_6 = ["6"]                              # red
+# read_aloud = ["a"]                           # read aloud from here; pause and go on
+# stop_reading = ["A"]                         # stop reading aloud
+# voices = ["s", "S"]                          # pick a voice
+# slower = ["["]                               # read slower
+# faster = ["]"]                               # read faster
+# narrower = ["<", "-"]                        # narrower column
+# wider = [">", "+"]                           # wider column
+# fit_width = ["="]                            # fit the column to the screen, or back
+# previous_sentence = [","]                    # previous sentence aloud
+# next_sentence = ["."]                        # next sentence aloud
+
+# The move tool, with a stroke picked
+# [keys.ink]
+# left = ["h", "left"]                         # move it left
+# right = ["l", "right"]                       # move it right
+# up = ["k", "up"]                             # move it up
+# down = ["j", "down"]                         # move it down
+# grow = ["+", "="]                            # make it bigger
+# shrink = ["-"]                               # make it smaller
+# delete = ["x", "delete", "backspace"]        # delete it
+
+# The reader's list of bookmarks
+# [keys.bookmarks]
+# close = ["esc", "q", "'"]                    # close the list
+# down = ["j", "down"]                         # next bookmark
+# up = ["k", "up"]                             # previous bookmark
+# open = ["enter"]                             # go to the bookmark
+# delete = ["x", "d", "delete", "backspace"]   # remove the bookmark
+
+# The outline, in the reader and the diff
+# [keys.outline]
+# filter = ["/"]                               # filter the entries by typed characters
+# close = ["esc", "q"]                         # close the outline
+# sidebar = ["t"]                              # outline beside the text, or close it
+# window = ["T"]                               # outline over the text, or close it
+# narrower = ["<"]                             # narrow the sidebar
+# wider = [">"]                                # widen the sidebar
+# down = ["j", "down"]                         # next entry
+# up = ["k", "up"]                             # previous entry
+# first = ["g", "home"]                        # first entry
+# last = ["G", "end"]                          # last entry
+# unfold = ["l", "right"]                      # open the group
+# fold = ["h", "left"]                         # close the group
+
+# Reviewing a diff (leaf diff, leaf review, a pull request's Code tab)
+# [keys.diff]
+# tab_summary = ["1"]                          # pull request: Summary tab
+# tab_timeline = ["2"]                         # pull request: Timeline tab
+# tab_comments = ["3", "left", "backtab"]      # pull request: Comments tab
+# tab_checks = ["5", "right", "tab"]           # pull request: Checks tab
+# quit = ["q"]                                 # quit; asks again when there are drafts
+# quit_now = ["ctrl+c"]                        # quit at once
+# escape = ["esc"]                             # drop the selection, then quit
+# file_note = ["F"]                            # note on this whole file
+# global_note = ["M"]                          # note on the whole change
+# viewed = ["w"]                               # mark the file viewed and fold it, or unmark it
+# send_review = ["S"]                          # send drafts and notes as one review
+# overview = ["tab", "O"]                      # overview of every file
+# down = ["j", "down"]                         # next line
+# up = ["k", "up"]                             # previous line
+# half_page_down = ["d", "ctrl+d"]             # half a page down
+# half_page_up = ["u", "ctrl+u"]               # half a page up
+# page_down = ["space", "pagedown"]            # a page down
+# page_up = ["b", "pageup"]                    # a page up
+# first = ["g", "home"]                        # first line
+# last = ["G", "end"]                          # last line
+# next_file = ["]", "n"]                       # next file
+# previous_file = ["[", "N"]                   # previous file
+# files = ["f"]                                # file picker
+# outline = ["t"]                              # outline of the files beside the diff
+# outline_window = ["T"]                       # outline of the files over the diff
+# select = ["V", "v"]                          # visual mode: move to select lines
+# comment = ["c", "C"]                         # comment on the line or selection
+# ask = ["@", "ctrl+enter"]                    # ask the agent about the line or selection
+# comments = ["m"]                             # list the comments
+# copy = ["y"]                                 # copy this range
+# copy_all = ["Y"]                             # copy every comment
+# other_side = ["o"]                           # other side of the diff
+# layout = ["i"]                               # split or inline layout
+# wrap = ["W"]                                 # wrap long code lines
+# reload = ["r"]                               # reload the diff
+# fold = ["h"]                                 # fold the file to its heading
+# unfold = ["l"]                               # open the folded file
+# scroll_left = ["H", "left"]                  # scroll left
+# scroll_right = ["L", "right"]                # scroll right
+# scroll_reset = ["0"]                         # scroll back to the left edge
+# help = ["?"]                                 # list the keys
+
+# The diff's list of comments (m)
+# [keys.diff_comments]
+# close = ["esc", "q", "m"]                    # close the list
+# down = ["j", "down"]                         # next comment
+# up = ["k", "up"]                             # previous comment
+# jump = ["enter"]                             # go to the comment
+# delete = ["d"]                               # delete the comment
+# github = ["g"]                               # post it to GitHub
+# agent = ["a"]                                # send it to the agent
+# copy = ["y"]                                 # copy it
+
+# The diff's overview of every file (tab)
+# [keys.diff_overview]
+# quit_now = ["ctrl+c"]                        # quit at once
+# down = ["j", "down"]                         # next file
+# up = ["k", "up"]                             # previous file
+# first = ["g", "home"]                        # first row
+# last = ["G", "end"]                          # last row
+# open = ["enter", "l", "right"]               # open the file, or write the global note
+# file_note = ["c"]                            # note on the file
+# global_note = ["C", "M"]                     # note on the whole change
+# viewed = ["w", "V"]                          # mark the file viewed, or unmark it
+# delete_note = ["x"]                          # delete the file's or the global note
+# send_review = ["S"]                          # send drafts and notes as one review
+# comments = ["m"]                             # list the comments
+# help = ["?"]                                 # list the keys
+# close = ["tab", "O", "esc"]                  # back to the diff; in leaf review, esc asks to quit
+# quit = ["q"]                                 # quit
+
+# Asked whether to post a comment to GitHub
+# [keys.confirm_post]
+# yes = ["y", "Y", "enter"]                    # post it
+# no = ["n", "N", "esc"]                       # back to the comment
+
+# Picking a verdict, in the diff and in leaf plan (S)
+# [keys.verdict]
+# approve = ["a"]                              # approve
+# approve_with_notes = ["n"]                   # approve with notes
+# request_changes = ["c", "r"]                 # request changes
+# cancel = ["esc", "q"]                        # back without sending
+
+# Reviewing a plan (leaf plan)
+# [keys.plan]
+# quit_now = ["ctrl+c"]                        # quit at once
+# down = ["j", "down"]                         # next line
+# up = ["k", "up"]                             # previous line
+# next_block = ["]", "}"]                      # next block
+# previous_block = ["[", "{"]                  # previous block
+# next_noted = ["J"]                           # next block with notes
+# previous_noted = ["K"]                       # previous block with notes
+# half_screen_down = ["ctrl+d"]                # half a screen down
+# half_screen_up = ["ctrl+u"]                  # half a screen up
+# select = ["V", "v"]                          # select lines
+# block_comment = ["B"]                        # comment on the whole block
+# screen_down = ["space", "pagedown"]          # a screen down
+# screen_up = ["b", "pageup"]                  # a screen up
+# first = ["g", "home"]                        # the global note
+# last = ["G", "end"]                          # the last block
+# comment = ["c", "enter"]                     # comment on the line or the selection
+# global_note = ["C"]                          # global note on the whole plan
+# remove = ["x"]                               # remove the selection, or mark the block (again: keep it)
+# replace = ["r"]                              # replace the selection or the block with your text
+# clear = ["X"]                                # clear the block's notes
+# next_change = ["D"]                          # next block that changed since the last round
+# notes = ["L"]                                # list the notes on blocks
+# send_review = ["S"]                          # send the review with a verdict
+# help = ["?"]                                 # list the keys
+# escape = ["esc"]                             # drop the selection; quit when there is none
+# quit = ["q"]                                 # quit; asks first when there are notes
+
+# leaf plan's list of notes (L)
+# [keys.plan_notes]
+# close = ["esc", "q", "L"]                    # close the list
+# down = ["j", "down"]                         # next note
+# up = ["k", "up"]                             # previous note
+# open = ["enter"]                             # go to the note
+# edit = ["e"]                                 # edit the note
+# delete = ["x", "d"]                          # delete the note
+
+# leaf plan asking whether to quit with notes unsent
+# [keys.plan_quit]
+# quit = ["q", "y"]                            # quit without sending
+# send_review = ["S"]                          # send the review instead
+
+# The whiteboard (leaf board)
+# [keys.board]
+# quit_now = ["ctrl+c"]                        # quit
+# quit = ["q"]                                 # quit
+# escape = ["esc"]                             # let go of the selection and take the select tool
+# copy = ["y"]                                 # copy the selection
+# cut = ["ctrl+x"]                             # cut the selection
+# paste = ["ctrl+v"]                           # paste
+# undo = ["u", "ctrl+z"]                       # undo
+# redo = ["U", "ctrl+Z", "ctrl+r", "ctrl+y"]   # redo
+# select_all = ["ctrl+a"]                      # select everything
+# duplicate = ["D", "ctrl+d"]                  # duplicate the selection
+# export = ["E", "ctrl+e"]                     # write the board as SVG and PNG
+# group = ["g", "ctrl+g"]                      # group the selection
+# ungroup = ["G", "ctrl+G"]                    # ungroup the selection
+# lock = ["L"]                                 # lock the canvas against panning and zooming
+# delete = ["x", "delete", "backspace"]        # delete the selection
+# no_color = ["0"]                             # no background on the selection
+# color_1 = ["1"]                              # first color
+# color_2 = ["2"]                              # second color
+# color_3 = ["3"]                              # third color
+# color_4 = ["4"]                              # fourth color
+# color_5 = ["5"]                              # fifth color
+# color_6 = ["6"]                              # sixth color
+# ask = ["@", "c"]                             # ask the agent to draw
+# fit = ["f"]                                  # fit the board on screen
+# scroll_mode = ["z"]                          # scrolling pans or zooms
+# zoom_in = ["+", "="]                         # zoom in
+# zoom_out = ["-"]                             # zoom out
+# zoom_in_step = ["alt+up"]                    # zoom in a little
+# zoom_out_step = ["alt+down"]                 # zoom out a little
+# fill = ["b"]                                 # next fill
+# background = ["B"]                           # next background color
+# next_tool = ["tab"]                          # next tool
+# previous_tool = ["backtab"]                  # previous tool
+# dash = ["s"]                                 # solid, dashed or dotted line
+# stroke_width = ["w"]                         # next line width
+# roughness = ["k"]                            # next roughness
+# font = ["n"]                                 # next font
+# text_bigger = [">"]                          # bigger text
+# text_smaller = ["<"]                         # smaller text
+# arrowheads = ["m"]                           # next arrowheads
+# forward = ["]"]                              # bring forward
+# backward = ["["]                             # send backward
+# front = ["}"]                                # bring to the front
+# back = ["{"]                                 # send to the back
+# dots = ["i"]                                 # draw the board in pixels or dots
+# help = ["?"]                                 # list the keys
+# edit = ["enter"]                             # write in the selected text or shape
+# move_left = ["left"]                         # move the selection, or pan, left (shift: further)
+# move_right = ["right"]                       # move right
+# move_up = ["up"]                             # move up
+# move_down = ["down"]                         # move down
+# tool_select = ["v"]                          # select tool
+# tool_hand = ["h"]                            # hand tool
+# tool_box = ["r"]                             # box tool
+# tool_diamond = ["d"]                         # diamond tool
+# tool_ellipse = ["o"]                         # ellipse tool
+# tool_arrow = ["a"]                           # arrow tool
+# tool_line = ["l"]                            # line tool
+# tool_pen = ["p"]                             # pen tool
+# tool_text = ["t"]                            # text tool
+# tool_frame = ["F"]                           # frame tool
+# tool_eraser = ["e"]                          # eraser tool
+
+# The browser drawn in the terminal (leaf browser)
+# [keys.browser]
+# quit = ["ctrl+q", "ctrl+c"]                  # close the browser
+# address = ["ctrl+l"]                         # type an address or a search (cmd+l)
+# reload = ["ctrl+r"]                          # reload (cmd+r)
+# back = ["alt+left"]                          # go back (cmd+[)
+# forward = ["alt+right"]                      # go forward (cmd+])
+# find = ["ctrl+f"]                            # find on the page (cmd+f)
+# point = ["alt+p"]                            # point at part of the page to ask your agent about it (shift+cmd+c)
+# select_all = ["alt+a"]                       # select all (cmd+a)
+# copy = ["alt+c"]                             # copy, to the clipboard of the device you're on (cmd+c)
+# cut = ["alt+x"]                              # cut (cmd+x)
+# undo = ["alt+z"]                             # undo (cmd+z)
+# zoom_in = ["alt+="]                          # zoom in (cmd+=)
+# zoom_out = ["alt+-"]                         # zoom out (cmd+-)
+# zoom_reset = ["alt+0"]                       # actual size (cmd+0)
+
+# The list of pull requests and issues (leaf pr)
+# [keys.pr_list]
+# switch_kind = ["left", "right"]              # pull requests or issues
+# switch_status = ["tab", "backtab"]           # open or done
+# scope = ["@"]                                # everything, or only what's assigned to you
+# reload = ["R", "ctrl+r"]                     # search again (R only while nothing's typed)
+# copy_number = ["ctrl+y"]                     # copy the picked number
+# page_down = ["pagedown"]                     # eight rows down
+# page_up = ["pageup"]                         # eight rows up
+
+# A pull request or issue (leaf pr)
+# [keys.pr]
+# quit_now = ["ctrl+c"]                        # quit at once
+# escape = ["esc"]                             # drop the selection or close the log; then back to the list
+# back = ["backspace"]                         # Checks: close the log
+# quit = ["q"]                                 # close the log, or back to the list, or quit
+# toggle = ["enter", "space"]                  # Checks, in a log: open or close the group
+# open_log = ["enter"]                         # Checks: open the job's log
+# reply = ["enter"]                            # reply to the picked comment
+# down = ["j", "down"]                         # scroll down, or the next comment or job
+# up = ["k", "up"]                             # scroll up, or the previous comment or job
+# half_screen_down = ["ctrl+d"]                # half a screen down
+# half_screen_up = ["ctrl+u"]                  # half a screen up
+# screen_down = ["space", "pagedown"]          # a screen down
+# screen_up = ["b", "pageup"]                  # a screen up
+# top = ["g", "home"]                          # the top
+# bottom = ["G", "end"]                        # the bottom
+# next_comment = ["]"]                         # pick the next comment
+# previous_comment = ["["]                     # pick the previous comment
+# next_tab = ["tab"]                           # next tab, round to the first
+# previous_tab = ["backtab"]                   # previous tab, round to the last
+# right_tab = ["right", "l"]                   # next tab
+# left_tab = ["left", "h"]                     # previous tab
+# summary = ["1"]                              # Summary tab
+# timeline = ["2"]                             # Timeline tab
+# comments = ["3"]                             # Comments tab
+# code = ["4"]                                 # Code tab: review the diff
+# checks = ["5"]                               # Checks tab
+# expand = ["e"]                               # long comments and quotes, or a job's groups
+# help = ["?"]                                 # list the keys
+# reload_log = ["R"]                           # Checks: fetch the log again
+# reload = ["R"]                               # reload
+# open_check = ["o"]                           # Checks: open the picked check
+# open = ["o"]                                 # open on GitHub
+# copy = ["y"]                                 # copy the checkout command, or an issue's link
+# copy_link = ["Y"]                            # copy the link
+# copy_number = ["n"]                          # copy the number
+# comment = ["c"]                              # comment
+# merge = ["m"]                                # merge: squash, merge commit or rebase
+# close = ["x"]                                # close, or reopen a closed one
+# rerun = ["r"]                                # Checks: re-run jobs
+# ready = ["r"]                                # ready for review, or back to draft
+# approve = ["a"]                              # approve
+
+# A spreadsheet or CSV file (leaf open data.csv)
+# [keys.sheet]
+# quit = ["q", "ctrl+c"]                       # quit
+# escape = ["esc"]                             # drop the selection, then the filter
+# left = ["h", "left"]                         # the cell to the left
+# down = ["j", "down", "enter"]                # the cell below
+# up = ["k", "up"]                             # the cell above
+# right = ["l", "right", "tab"]                # the cell to the right
+# select_left = ["H", "shift+left"]            # grow the selection left
+# select_down = ["J", "shift+down"]            # grow the selection down
+# select_up = ["K", "shift+up"]                # grow the selection up
+# select_right = ["L", "shift+right"]          # grow the selection right
+# row_start = ["0", "home"]                    # the first column
+# row_end = ["$", "end"]                       # the last column
+# top = ["g"]                                  # the first row
+# bottom = ["G"]                               # the last row
+# half_screen_down = ["ctrl+d"]                # half a screen down
+# half_screen_up = ["ctrl+u"]                  # half a screen up
+# screen_down = ["space", "pagedown"]          # a screen down
+# screen_up = ["b", "pageup"]                  # a screen up
+# next_sheet = ["]"]                           # the next sheet
+# previous_sheet = ["["]                       # the previous sheet
+# find = ["/", "f"]                            # find text in the cells
+# next_match = ["n"]                           # the next match
+# previous_match = ["N"]                       # the previous match
+# go_to = [":"]                                # go to a cell, such as B12, or a row number
+# sort = ["s"]                                 # sort by the column: up, down, then as it was
+# filter = ["F", "|"]                          # show only rows whose cell in the column holds some text
+# wider = [">"]                                # widen the column
+# narrower = ["<"]                             # narrow the column
+# copy = ["y"]                                 # copy the selection as tab-separated text
+# ask = ["@"]                                  # ask your agent about the selected cells
+# edit = ["e", "f2"]                           # edit the cell (CSV and TSV files)
+# clear = ["x", "delete"]                      # empty the selected cells
+# insert_row_below = ["o"]                     # add a row below
+# insert_row_above = ["O"]                     # add a row above
+# delete_rows = ["D"]                          # delete the selected rows
+# insert_column = ["I"]                        # add a column to the right
+# delete_columns = ["X"]                       # delete the selected columns
+# undo = ["u", "ctrl+z"]                       # undo the last edit
+# redo = ["U", "ctrl+r"]                       # redo it
+# save = ["ctrl+s", "w"]                       # save the file
+# help = ["?"]                                 # list the keys
+
+# A SQLite or PostgreSQL database (leaf open data.db)
+# [keys.db]
+# quit = ["q", "ctrl+c"]                       # quit
+# tables = ["t"]                               # show or hide the sidebar
+# focus_tables = ["tab"]                       # switch focus between the sidebar and grid
+# previous_table = ["["]                       # open the previous table or view
+# next_table = ["]"]                           # open the next table or view
+# schema = ["i"]                               # show the selected table's columns
+# back = ["esc"]                               # close the current view or clear the selection
+# sql = ["x"]                                  # open the SQL drawer with a query for the current table
+# new_sql = ["X"]                              # start a fresh query for the current table
+# clear_sql = ["ctrl+u"]                       # clear the SQL draft
+# run = ["ctrl+r"]                             # run the SQL in the drawer
+# insert_column = ["ctrl+o"]                   # insert the selected column name in SQL
+# previous_page = ["-"]                        # load the previous batch of rows
+# next_page = ["+", "="]                       # load the next batch of rows
+# refresh = ["r"]                              # refresh the active view now
+# live = ["L"]                                 # pause or resume live refresh
+# help = ["?"]                                 # show or close keyboard shortcuts
+# open_table = ["enter", "right", "l"]         # open the highlighted table or view
+# left = ["h", "left"]                         # move left in the grid
+# down = ["j", "down", "enter"]                # move down
+# up = ["k", "up"]                             # move up
+# right = ["l", "right"]                       # move right in the grid
+# select_left = ["H", "shift+left"]            # extend the selection left
+# select_down = ["J", "shift+down"]            # extend the selection down
+# select_up = ["K", "shift+up"]                # extend the selection up
+# select_right = ["shift+right"]               # extend the selection right
+# row_start = ["0", "home"]                    # jump to the first column
+# row_end = ["$", "end"]                       # jump to the last column
+# top = ["g", "home"]                          # jump to the first row or table
+# bottom = ["G", "end"]                        # jump to the last row or table
+# half_screen_down = ["ctrl+d"]                # move down half a screen
+# half_screen_up = ["ctrl+u"]                  # move up half a screen
+# screen_down = ["space", "pagedown"]          # move down a screen
+# screen_up = ["b", "pageup"]                  # move up a screen
+# find = ["/", "f"]                            # find text in the current batch
+# next_match = ["n"]                           # find the next match
+# previous_match = ["N"]                       # find the previous match
+# wider = [">"]                                # widen the column
+# narrower = ["<"]                             # narrow the column
+# copy = ["y"]                                 # copy the selected cells as TSV
+
+# Typing in the database SQL drawer or find field
+# [keys.db_input]
+# quit = ["ctrl+c"]                            # quit while typing
+# accept = ["enter"]                           # add a SQL line, accept a suggestion, or submit a search
+# backspace = ["backspace"]                    # delete the previous character
+# delete = ["delete"]                          # delete the next character in SQL
+# left = ["left"]                              # move left in SQL
+# right = ["right"]                            # move right in SQL
+# up = ["up"]                                  # move to the previous SQL line or suggestion
+# down = ["down"]                              # move to the next SQL line or suggestion
+# home = ["home"]                              # move to the start of the SQL line
+# end = ["end"]                                # move to the end of the SQL line
+# indent = ["tab"]                             # indent SQL or accept a suggestion
+
+# A track playing (leaf play song.mp3)
+# [keys.audio]
+# quit = ["q", "esc", "ctrl+c"]                # stop and quit
+# play_pause = ["space", "p", "k"]             # play or pause
+# back = ["left", "h"]                         # back 5 seconds
+# forward = ["right", "l"]                     # forward 5 seconds
+# back_far = ["shift+left", "H"]               # back 30 seconds
+# forward_far = ["shift+right", "L"]           # forward 30 seconds
+# start = ["g", "home"]                        # back to the start
+# speed = ["]"]                                # go round the speeds: 1×, 1.5×, 2×, then 1× again
+# slower = ["[", "<"]                          # play a step slower (down to 0.5×)
+# faster = [">"]                               # play a step faster (up to 4×)
+# normal_speed = ["="]                         # play at normal speed
+# louder = ["up", "+"]                         # louder
+# quieter = ["down", "-"]                      # quieter
+# captions = ["c"]                             # show or hide captions (macOS)
+# library = ["t"]                              # show or hide the library of saved tracks
+# keep = ["s"]                                 # keep a track from the web in the library, or delete it when the player closes
+# help = ["?"]                                 # show these keys
+
+# The player's library of saved tracks (t)
+# [keys.audio_library]
+# close = ["esc", "t"]                         # close the library
+# down = ["j", "down"]                         # next track
+# up = ["k", "up"]                             # previous track
+# first = ["g", "home"]                        # first track
+# last = ["G", "end"]                          # last track
+# play = ["enter"]                             # play the track

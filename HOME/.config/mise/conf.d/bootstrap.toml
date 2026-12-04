@@ -58,6 +58,7 @@
 "~/.config/lazydocker" = { source = "../../lazydocker" }
 "~/.config/yamllint" = { source = "../../yamllint" }
 "~/.config/markdownlint" = { source = "../../markdownlint" }
+"~/.config/leaf/config.toml" = { source = "../../leaf/config.toml" }
 # macOS apps
 # Karabinerはファイル単位のsymlinkを書き換え時に実ファイルへ置き換えるため、ディレクトリごとリンクする
 "~/.config/karabiner" = { source = "../../karabiner" }
