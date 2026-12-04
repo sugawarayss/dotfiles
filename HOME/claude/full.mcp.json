@@ -72,6 +72,9 @@
         "-y",
         "figma-mcp"
       ]
+    },
+    "dbx": {
+      "command": "dbx-mcp-server"
     }
   }
 }
