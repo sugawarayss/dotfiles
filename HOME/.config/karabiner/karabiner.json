@@ -5,60 +5,6 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "NeovimではIMEをskkeletonを使う",
-                        "enabled": false,
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm",
-                                            "^com\\.mitchellh\\.ghostty"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    },
-                                    {
-                                        "name": "on_neovim",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": { "key_code": "japanese_kana" },
-                                "to": [
-                                    {
-                                        "key_code": "j",
-                                        "modifiers": ["right_control", "right_option", "right_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.github\\.wez\\.wezterm",
-                                            "^com\\.mitchellh\\.ghostty"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    },
-                                    {
-                                        "name": "on_neovim",
-                                        "type": "variable_if",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": { "key_code": "japanese_eisuu" },
-                                "to": [
-                                    {
-                                        "key_code": "e",
-                                        "modifiers": ["left_control", "left_option", "left_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "SandS: Change ␣ to R⇧ (if alone)",
                         "manipulators": [
                             {
