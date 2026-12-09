@@ -14,6 +14,7 @@ frontmatter に `disable-model-invocation: true` が明記され、モデルか�
 - [codebase-design](./codebase-design/SKILL.md) - ディープモジュールを設計するための共通の規律と語彙。
 - [diagnosing-bugs](./diagnosing-bugs/SKILL.md) - 深刻なバグやパフォーマンス低下に対する規律ある診断ループ。
 - [domain-modeling](./domain-modeling/SKILL.md) - プロジェクトのドメインモデルを構築し、磨き上げる。
+- [extract-taste](./extract-taste/SKILL.md) - URL・画像・動画などから配色・フォント・タイプスケール・特徴的な要素を計測し、`taste/<slug>/index.html` のキャンバスに再現する（[ibelick/skills](https://github.com/ibelick/skills) から導入、MIT。`open` を使わないよう手順6のみ変更）。
 - [find-skills](./find-skills/SKILL.md) - 目的に合ったAgent Skillを検索・インストールする。
 - [grill-with-docs](./grill-with-docs/SKILL.md) - 既存のドメインモデルに照らして計画を検証し、`CONTEXT.md`とADRをインラインで更新する。
 - [outdated-report](./outdated-report/SKILL.md) - `brew outdated`/`mise outdated` の更新候補について変更点を調べ、解説とアップグレード推奨度を出力する。
