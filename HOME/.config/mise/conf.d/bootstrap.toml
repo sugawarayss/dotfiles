@@ -159,10 +159,22 @@ post-defaults = [
   "killall Dock Finder SystemUIServer || true",
 ]
 
-# `mise bootstrap` の最後に毎回実行されるため、各タスクは冪等にする
-
 [bootstrap.packages]
 "brew:fish" = "latest"
+"brew:git" = "latest"
+"brew:curl" = "latest"
+"brew:tree" = "latest"
+"brew:neovim" = "latest"
+# nvim-treesitter(main) のパーサビルドに必要（npm 版は非推奨）
+"brew:tree-sitter-cli" = "latest"
+"brew:kbrdn1/tap/gwm" = "latest"
+"brew:herdr" = "latest"
+"brew:crit" = "latest"
+"brew:yazi" = "latest"
+"brew:mole" = "latest"
+"brew:laishulu/homebrew/macism" = "latest"
+# "brew:railwaycat/emacsmacport/emacs-mac" = "latest"
+"brew:charmbracelet/tap/freeze" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:font-annotation-mono" = "latest"
 "brew-cask:font-annotationmono-nerd-font" = "latest"
@@ -170,30 +182,16 @@ post-defaults = [
 "brew-cask:font-hackgen-nerd" = "latest"
 "brew-cask:font-symbols-only-nerd-font" = "latest"
 "brew-cask:font-moralerspace" = "latest"
-"brew:git" = "latest"
-"brew:curl" = "latest"
-"brew:tree" = "latest"
 "brew-cask:macskk" = "latest"
-"brew:laishulu/homebrew/macism" = "latest"
 "brew-cask:ghostty" = "latest"
-"brew:neovim" = "latest"
-# nvim-treesitter(main) のパーサビルドに必要（npm 版は非推奨）
-"brew:tree-sitter-cli" = "latest"
-"brew:kbrdn1/tap/gwm" = "latest"
-"brew:herdr" = "latest"
-"brew:crit" = "latest"
 "brew-cask:qlmarkdown" = "latest"
-"brew:yazi" = "latest"
 "brew-cask:clickup" = "latest"
 "brew-cask:droppy" = "latest"
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:keycastr" = "latest"
-# "brew:railwaycat/emacsmacport/emacs-mac" = "latest"
 "brew-cask:devdotfast/tap/whiteboard" = "latest"
 "brew-cask:crmne/tap/spotifast" = "latest"
-"brew:charmbracelet/tap/freeze" = "latest"
 "brew-cask:mantrakp04/tap/ardia" = "latest"
-"brew:mole" = "latest"
 "brew-cask:dbx" = "latest"
 "brew-cask:docker-desktop" = "latest"
 "brew-cask:homerow" = "latest"
@@ -209,6 +207,7 @@ url = "https://github.com/vinzdg/codenotch/releases/download/v{{version}}/Codeno
 sha256 = "85fb58e16f5d52b77f703ad88923a79055774efb12e9b227d43b6141933384a0"
 artifact = "Codenotch.app"
 
+# `mise bootstrap` の最後に毎回実行されるため、各タスクは冪等にする
 [tasks.bootstrap]
 description = "dotfiles展開後の追加セットアップ"
 depends = [
