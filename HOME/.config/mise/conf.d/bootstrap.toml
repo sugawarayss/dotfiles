@@ -244,7 +244,7 @@ run = """
 claude mcp get aws-knowledge >/dev/null 2>&1 || claude mcp add aws-knowledge --transport stdio --scope user -- uvx fastmcp run https://knowledge-mcp.global.api.aws
 claude mcp get context7 >/dev/null 2>&1 || claude mcp add context7 --transport stdio --scope user --env DEFAULT_MINIMUM_TOKENS=128000 -- npx -y @upstash/context7-mcp
 claude mcp get serena >/dev/null 2>&1 || claude mcp add serena --transport stdio --scope user -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server --project-from-cwd
-claude mcp get chrome-devtools >/dev/null 2>&1 || claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --autoConnect
+claude mcp get chrome-devtools >/dev/null 2>&1 || claude mcp add chrome-devtools --transport stdio --scope user -- npx -y chrome-devtools-mcp@latest --autoConnect
 """
 
 [tasks."bootstrap:claude-plugins"]
