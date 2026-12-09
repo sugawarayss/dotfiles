@@ -173,6 +173,8 @@ post-defaults = [
 "brew:yazi" = "latest"
 "brew:mole" = "latest"
 "brew:licensee" = "latest"
+# bootstrap:duti タスクで使う
+"brew:duti" = "latest"
 "brew:laishulu/homebrew/macism" = "latest"
 # "brew:railwaycat/emacsmacport/emacs-mac" = "latest"
 "brew:charmbracelet/tap/freeze" = "latest"
@@ -301,8 +303,10 @@ test -f "$dict" || cp ~/PROJECTS/sugawarayss/dotfiles/HOME/skkeleton/my_dictiona
 
 [tasks."bootstrap:duti"]
 description = "テキスト系ファイルの既定アプリを Zed に設定"
+# public.data と、システムに UTI が登録されていない拡張子（.env .jsonc .lock .lua .map .scss .fish など）は
+# LaunchServices が拒否する（duti error -50）ため対象外。.d.ts/.test.ts は最後の拡張子 .ts で扱われる
 run = """
-for uti in public.plain-text public.data .css .csv .d.ts .env .ini .js .json .jsonc .lock .lua .map .md .mjs .php .py .scss .sh .sql .test.js .test.ts .ts .tsx .txt .toml .xml .yaml .fish; do
+for uti in public.plain-text .css .csv .ini .js .json .md .mjs .php .py .sh .sql .ts .tsx .txt .toml .xml .yaml; do
   duti -s dev.zed.Zed "$uti" all
 done
 """
