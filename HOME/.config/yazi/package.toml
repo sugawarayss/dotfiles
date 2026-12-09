@@ -16,9 +16,9 @@ hash = "da4534745930e827a44d4585bbd965eb"
 [[flavor.deps]]
 use = "kmlupreti/ayu-dark"
 rev = "648a178"
-hash = "1a8af82f6246942bd700316a16c4e14a"
+hash = "97124aae31cd2a5cae41c93f804996a5"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
 rev = "4296a38"
-hash = "deff42490f77b222e9d3a84dc16a76c5"
+hash = "a48ba8510a1d61483767c042269f3171"
