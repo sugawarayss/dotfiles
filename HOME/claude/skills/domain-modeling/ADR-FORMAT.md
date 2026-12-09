@@ -1,50 +1,50 @@
-# ADR(アーキテクチャ意思決定記録) Format
+# ADR Format
 
-ADRは `docs/adr/` ディレクトリ内に配置し、`0001-slug.md`、`0002-slug.md` のように連番を使用する。
+ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-`docs/adr` ディレクトリは遅延生成(最初のADRが必要になった時点で初めて作成)すること。
+Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
-## テンプレート
+## Template
 
-```markdown
-# {決定事項の簡潔なタイトル}
+```md
+# {Short title of the decision}
 
-{1-3 文章: 背景、何を決定したか、およびその理由}
+{1-3 sentences: what's the context, what did we decide, and why.}
 ```
 
-ADRは1段落のみでも良い。
-価値があるのは「決定されたこと」と「その理由」を記録することであって、セクションを埋めることではない。
+That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
 
-## 任意事項
+## Optional sections
 
-真に価値がある場合のみ含めること。大半のADRでは不要である。
+Only include these when they add genuine value. Most ADRs won't need them.
 
-- ステータスのフロントマター(proposed（提案中） | accepted（承認済） | deprecated（非推奨） | superseded by ADR-NNNN（ADR-NNNNにより置き換え）): 意思決定を再検討する際に有用。
-- 検討した選択肢（Considered Options）: 却下された代替案に、あえて記憶しておく価値がある場合のみ。
-- 影響・結果（Consequences）: 一見して分からないような下流への影響を、明記しておく必要がある場合のみ。
+- **Considered Options**: only when the rejected alternatives are worth remembering
+- **Consequences**: only when non-obvious downstream effects need to be called out
 
-## 採番
+## When a decision changes
 
-`docs/adr/` 内をスキャンして既存の最大番号を確認し、それに「1」を加算（インクリメント）する。
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it. Also delete any ADR that fails the bar below.
 
-## ADRを提案すべきタイミング
+## Numbering
 
-以下の3つの条件が **すべて** 満されている必要がある。
+Scan `docs/adr/` for the highest existing number and increment by one.
 
-1. 覆すのが難しい: 後から考え直したときの変更コストが看過できない。
-2. 文脈がないと不可解である: 将来コードを見た人が「一体なぜこんな書き方にしたんだ？」と疑問に思う。
-3. 現実的なトレードオフの結果である: 他の選択肢が存在し、特定の理由からそのうちの1つを選んだ。
+## When to offer an ADR
 
-簡単に覆せる決定なら、ADRは不要である（ただ元に戻せばよいため）。
-不可解でなければ、誰も理由を疑問に思わない。
-本当の代替案がなかったのであれば、「当然のことをした」以外に記録すべきことはない。
+All three of these must be true:
 
-### ADRの対象となるもの
+1. **Hard to reverse**: the cost of changing your mind later is meaningful
+2. **Surprising without context**: a future reader will look at the code and wonder "why on earth did they do it this way?"
+3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-- **アーキテクチャの構造**: 「モノレポを採用する」「書き込みモデルはイベントソーシングとし、読み込みモデルはPostgreSQLにプロジェクション（投影）する」
-- **コンテキスト間の統合パターン**: 「注文管理と請求管理は、同期的なHTTPではなく、ドメインイベントを介して通信する」
-- **ロックインを伴う技術選定**: データベース、メッセージバス、認証プロバイダ、デプロイ先など。すべてのライブラリではなく、入れ替えに数ヶ月（1クォーター）かかるものに限定。
-- **境界とスコープの決定**: 「顧客データは顧客コンテキストが所有し、他のコンテキストはIDでのみ参照する」。「明示的に『やらない』と決めたこと」は、「やること」と同じくらい価値がある。
-- **あえて定石から外れた決定**: 「Xという理由から、ORMではなく手動のSQLを使用する」など。一般的な読者が逆の想定をしそうなすべての事柄。これにより、次のエンジニアが「意図的な設計」をバグと勘違いして「修正」してしまうのを防ぐ。
-- **コードからは見えない制約**: 「コンプライアンス要件のため、AWSは使用できない」「パートナー企業のAPI契約のため、レスポンスタイムは200ms未満でなければならない」
-- **却下した理由が分かりにくい代替案**: GraphQLを検討した上で、微妙な（ニッチな）理由からRESTを選んだのであれば、それを記録しておく。そうしなければ、半年後に誰かがまたGraphQLの導入を提案することになる。
+If a decision is easy to reverse, skip it: you'll just reverse it. If it's not surprising, nobody will wonder why. If there was no real alternative, there's nothing to record beyond "we did the obvious thing."
+
+### What qualifies
+
+- **Architectural shape.** "We're using a monorepo." "The write model is event-sourced, the read model is projected into Postgres."
+- **Integration patterns between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
+- **Technology choices that carry lock-in.** Database, message bus, auth provider, deployment target. Not every library: just the ones that would take a quarter to swap out.
+- **Boundary and scope decisions.** "Customer data is owned by the Customer context; other contexts reference it by ID only." The explicit no-s are as valuable as the yes-s.
+- **Deliberate deviations from the obvious path.** "We're using manual SQL instead of an ORM because X." Anything where a reasonable reader would assume the opposite. These stop the next engineer from "fixing" something that was deliberate.
+- **Constraints not visible in the code.** "We can't use AWS because of compliance requirements." "Response times must be under 200ms because of the partner API contract."
+- **Rejected alternatives when the rejection is non-obvious.** If you considered GraphQL and picked REST for subtle reasons, record it; otherwise someone will suggest GraphQL again in six months.

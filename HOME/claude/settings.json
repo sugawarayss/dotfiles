@@ -183,8 +183,8 @@
       "Bash(uv add *)",
       "Bash(crit push *)"
     ],
-    "disableBypassPermissionsMode": "disable",
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "disableBypassPermissionsMode": "disable"
   },
   "enableAllProjectMcpServers": false,
   "skillOverrides": {
@@ -196,12 +196,10 @@
     "example-skills:internal-comms": "off",
     "example-skills:frontend-design": "off",
     "grill-me": "off",
-    "grilling": "off",
     "find-skills": "off",
     "diagnosing-bugs": "off",
     "cua-driver": "off",
     "codebase-design": "off",
-    "domain-modeling": "off",
     "improve-codebase-architecture": "off",
     "explain-code": "off",
     "no-mistakes": "off"
@@ -286,10 +284,6 @@
             "type": "command",
             "command": "node \"/Users/sugawarayss/.claude/helpers/graft-hooks.cjs\" pre-bash || exit 0",
             "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "/Users/sugawarayss/.local/share/mise/shims/python3 \"$HOME/.claude/hooks/tirith-check.py\" || exit 2"
           }
         ]
       }
@@ -431,7 +425,8 @@
     "ponytail@ponytail": true,
     "impeccable@impeccable": true,
     "nono@nolabs-ai": true,
-    "modern-web-guidance@googlechrome": true
+    "modern-web-guidance@googlechrome": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "crit": {

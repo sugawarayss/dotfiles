@@ -1,21 +1,19 @@
 ---
 name: domain-modeling
-description: プロジェクトのドメインモデルを構築し、洗練させます。ドメイン用語や共通言語を明確にしたい場合、アーキテクチャ上の決定事項を記録したい場合、または別のスキルを持つ担当者がドメインモデルを維持する必要がある場合に使用します。
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
 # Domain Modeling
 
-設計を進める中で、プロジェクトのドメインモデルを積極的に構築し、磨き上げていきましょう。これが「能動的な」規律です。
-つまり、用語を検証し、エッジケースのシナリオを考案し、用語集や決定事項が明確になった瞬間に書き留めるということです。
-（単に語彙を確認するために`CONTEXT.md`を「読む」だけではこのスキルとは言えません。それはどんなスキルでもできる一行の習慣です。このスキルは、モデルをただ利用するだけでなく、変更を加える際に必要となるものです。）
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
-## ディレクトリ構造
+## File structure
 
-殆どのリポジトリは1つのコンテキストを持ちます:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
-├── CONTEXT.md
+├── GLOSSARY.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
@@ -23,66 +21,54 @@ description: プロジェクトのドメインモデルを構築し、洗練さ�
 └── src/
 ```
 
-プロジェクトルートに`CONTEXT-MAP.md`が存在する場合は複数のコンテキストを持ちます。
-マップはそれぞれのコンテキストの場所を示しています。
+If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
-├── CONTEXT-MAP.md
+├── GLOSSARY-MAP.md
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
-│   │   ├── CONTEXT.md
+│   │   ├── GLOSSARY.md
 │   │   └── docs/adr/                 ← context-specific decisions
 │   └── billing/
-│       ├── CONTEXT.md
+│       ├── GLOSSARY.md
 │       └── docs/adr/
 ```
 
-ファイルは遅延作成します。つまり、書き込む内容がある場合にのみ作成します。
-`CONTEXT.md` が存在しない場合は、最初の用語が解決されたときに作成します。
-`docs/adr/` が存在しない場合は、最初の ADR が必要になったときに作成します。
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
-## セッション中
+## During the session
 
-### 用語集との照合
+### Challenge against the glossary
 
-ユーザーが`CONTEXT.md`に記載されている用語と矛盾する用語を使用した場合は、すぐに指摘してください。
-「用語集では『キャンセル』はXと定義されていますが、あなたはYを意味しているようです。どちらが正しいですか？」
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
-### 曖昧な言葉を明確にする
+### Sharpen fuzzy language
 
-ユーザーが曖昧な用語や多義的な用語を使用している場合は、より正確な標準用語を提案してください。
-「『アカウント』とおっしゃっていますが、それは顧客のことですか、それともユーザーのことですか？それらは異なるものです。」
+When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
 
-### 具体的なシナリオについて話し合う
+### Discuss concrete scenarios
 
-ドメイン間の関係性を議論する際は、具体的なシナリオを用いてストレステストを実施しましょう。
-エッジケースを検証し、概念間の境界を明確にするようユーザーに促すようなシナリオを考案してください。
+When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
 
-### コードとの整合性を確認する
+### Cross-reference with code
 
-ユーザーが操作方法を説明した際は、コードがそれと一致しているか確認してください。
-矛盾が見つかった場合は、それを指摘してください。
-「あなたのコードは注文全体をキャンセルしますが、先ほど部分的なキャンセルも可能だとおっしゃっていました。どちらが正しいのでしょうか？」
+When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### CONTEXT.md を随時更新する
+### Update GLOSSARY.md inline
 
-用語が解決されたら、その場で `CONTEXT.md` を更新してください。
-まとめて更新するのではなく、発生した時点で記録してください。
-[CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md) のフォーマットを使用してください。
+When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`CONTEXT.md` には実装の詳細を一切含めないでください。
-`CONTEXT.md` を仕様書、メモ帳、または実装決定事項のリポジトリとして扱わないでください。これは用語集であり、それ以外の何物でもありません。
+`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
-### ADRは控えめに実施する
+### Offer ADRs sparingly
 
-以下の3つの条件すべてを満たす場合にのみ、意思決定記録(ADR)を提案してください。
+Only offer to create an ADR when all three are true:
 
-1. **取り消しが困難** ― 後から考えを変えるコストが大きい
-2. **背景情報がないと意外** ― 後からそれを読む人が「なぜこのような方法を選んだのだろう？」と疑問に思う
-3. **トレードオフの選択結果** ― 複数の選択肢があり、明確な理由に基づいて選択した
+1. **Hard to reverse**: the cost of changing your mind later is meaningful
+2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
+3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-上記3つのうちいずれか1つでも欠けている場合は、ADRは不要です。
-[ADR-FORMAT.md](./ADR-FORMAT.md)に記載されているフォーマットを使用してください。
+If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
