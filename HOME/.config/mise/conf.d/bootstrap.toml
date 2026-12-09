@@ -285,8 +285,8 @@ description = "herdr の integration・プラグインをインストール"
 run = """
 herdr integration install claude
 herdr integration install codex
-for plugin in jhochenbaum/herdr-hunk-diff ChmaraX/herdr-nvim tomasvarga/herdr-pickr alexarthurs/herdr-sidebar kbrdn1/herdr-plugin-gwm; do
-  herdr plugin list | grep -q "$plugin" || herdr plugin install "$plugin"
+for plugin in jhochenbaum/herdr-hunk-diff ChmaraX/herdr-nvim tomasvarga/herdr-pickr alexarthurs/herdr-sidebar/plugins/herdr-sidebar kbrdn1/herdr-plugin-gwm; do
+  herdr plugin list | grep -q "$plugin" || herdr plugin install --yes "$plugin"
 done
 """
 
