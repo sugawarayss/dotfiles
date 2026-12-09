@@ -172,6 +172,7 @@ post-defaults = [
 "brew:crit" = "latest"
 "brew:yazi" = "latest"
 "brew:mole" = "latest"
+"brew:licensee" = "latest"
 "brew:laishulu/homebrew/macism" = "latest"
 # "brew:railwaycat/emacsmacport/emacs-mac" = "latest"
 "brew:charmbracelet/tap/freeze" = "latest"
