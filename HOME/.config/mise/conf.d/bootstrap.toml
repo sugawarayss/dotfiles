@@ -75,7 +75,7 @@
 login_shell = "/opt/homebrew/bin/fish"
 
 ## macOSのDock設定
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 # dockを自動的に隠す
 autohide = true
 # dockは即時表示する
@@ -96,7 +96,7 @@ mru_spaces = false
 apps = []
 
 ## macOSのFinder設定
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 # 隠しファイルを表示する
 show_all_files = true
 # パスバーを表示する
@@ -113,7 +113,7 @@ preferred_view_style = "list"
 save_new_documents_to_cloud = false
 
 ## macOSのキーボード設定
-[bootstrap.macos.keyboard]
+[bootstrap.settings.macos.keyboard]
 # キーの繰り返し間隔
 # key_repeat = 1
 # 次のキーが押されるまでの遅延時間
@@ -127,26 +127,26 @@ automatic_spelling_correction = false
 # F1〜F12キーを標準のファンクションキーとして使用する
 fn_state = true
 
-[bootstrap.macos.defaults."com.apple.screencapture"]
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
 name = "screenshot"
 include-date = false
 show-thumbnail = false
 
-[bootstrap.macos.defaults."com.raycast.macos"]
+[bootstrap.settings.macos.defaults."com.raycast.macos"]
 # 起動キーを <Option-Space> に変更
 raycastGlobalHotkey = "Option-49"
 navigationCommandStyleIdentifierKey = "vim"
 
-[bootstrap.macos.defaults."com.apple.reminders"]
+[bootstrap.settings.macos.defaults."com.apple.reminders"]
 # macOS 27.2 のリマインダーは暦法 ISO 8601（ja_JP@calendar=iso8601）だと起動直後に落ちるため、アプリ単位でグレゴリオ暦にする。OS側で直ったら削除する
 AppleLocale = "ja_JP"
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "NSGlobalDomain"
 key = "AppleShowScrollBars"
 value = "Always"
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "NSGlobalDomain"
 key = "AppleShowAllExtensions"
 value = true
