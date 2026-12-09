@@ -280,14 +280,15 @@ critの `approved` は「未resolveのコメントが0件」という意味し�
    gh api 'repos/{owner}/{repo}/pulls/<PR>/comments' --paginate \
      | jq -s '[add[] | select(.in_reply_to_id != null) | {parent: .in_reply_to_id, body: (.body | gsub("\\s+$"; ""))}]' > "$sent"
    cp "$review_file" "$review_file.bak"
+   # 返信のないコメントは replies が null のことがある。jq が失敗したら review ファイルを上書きせず止める（> で直接書くと空になる）
    jq --slurpfile sent "$sent" '
      .files[].comments[]? |= (
        if .github_id == null then . else
          .github_id as $p
-         | .replies |= map(select(
+         | .replies |= ((. // []) | map(select(
              .github_id != null
-             or ((.body | gsub("\\s+$"; "")) as $b | $sent[0] | any(.parent == $p and .body == $b) | not)))
-       end)' "$review_file.bak" > "$review_file"
+             or ((.body | gsub("\\s+$"; "")) as $b | $sent[0] | any(.parent == $p and .body == $b) | not))))
+       end)' "$review_file.bak" > "$review_file.tmp" && mv "$review_file.tmp" "$review_file" || { echo "返信の除外に失敗。review ファイルは変えていない"; exit 1; }
    # 送信される返信（親の GitHub ID と1行目）。ここに前回以前の返信が残っていないことを確かめてから push する
    jq -r '.files[].comments[]? | select(.github_id != null) | . as $c | .replies[]? | select(.github_id == null) | "\($c.github_id) \(.body | split("\n")[0])"' "$review_file"
    crit push --session '<session>' -e <event> \
