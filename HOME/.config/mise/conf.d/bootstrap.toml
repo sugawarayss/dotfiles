@@ -205,9 +205,9 @@ post-defaults = [
 
 # caskがなくdmgのみ配布。更新時は version と sha256 を手で書き換える
 [bootstrap.packages."macos-app:codenotch"]
-version = "1.24.0"
+version = "1.28.0"
 url = "https://github.com/vinzdg/codenotch/releases/download/v{{version}}/Codenotch.dmg"
-sha256 = "85fb58e16f5d52b77f703ad88923a79055774efb12e9b227d43b6141933384a0"
+sha256 = "09febc6d8854bb34de762452ab6f2d1852d0f767464ee80c857f817956264db0"
 artifact = "Codenotch.app"
 
 # `mise bootstrap` の最後に毎回実行されるため、各タスクは冪等にする
