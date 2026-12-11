@@ -5,7 +5,7 @@
 
 ## 直接実行が拒否されるコマンド（先に確認する）
 
-`cat` / `find` / `head` は `settings.json` の `permissions.deny` によりBashから直接実行できない（パイプの片側に置いた場合も拒否される）。以下の代替に置き換えてから実行する。
+`cat` / `find` / `head` はBashから使わない（パイプの片側に置く場合も同じ）。`.ratchet/checks.yaml` を置いたリポジトリでは ratchet の `cli-replacements` ルールが拒否する。以下の代替に置き換えてから実行する。
 
 | 拒否されるコマンド | 代替 |
 | --- | --- |

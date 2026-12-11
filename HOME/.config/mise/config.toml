@@ -106,3 +106,20 @@ experimental = true
 
 [settings.self_update]
 auto = true
+
+[tasks.ratchet-init]
+description = "カレントの git リポジトリに ratchet の共通ルール（~/.config/ratchet/checks.yaml）を置き、Claude Code のフックを登録する"
+dir = "{{cwd}}"
+run = '''
+set -eu
+root=$(git rev-parse --show-toplevel)
+dest="$root/.ratchet/checks.yaml"
+if [ -e "$dest" ]; then
+  echo "既にあるので上書きしない: ${dest}（フックの登録だけなら ratchet sync --harness claude）" >&2
+  exit 1
+fi
+mkdir -p "$root/.ratchet"
+cp "$HOME/.config/ratchet/checks.yaml" "$dest"
+cd "$root"
+ratchet sync --harness claude
+'''

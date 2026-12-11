@@ -1,0 +1,65 @@
+# 各リポジトリの .ratchet/checks.yaml に置くひな形（Raycast スニペットに登録して貼る）。
+# .ratchet/ はグローバル gitignore（~/.config/git/ignore）で除外している。
+ratchet: 1
+checks:
+  - id: pnpm-only
+    kind: action
+    from: { source: ~/.claude/CLAUDE.md, quote: "Node: `pnpm` を使用（npm/yarnは使わない）" }
+    level: enforce
+    match: { program: [npm, npx, yarn] }
+    message: "Node は pnpm を使う。{{program}} は使わない。"
+    suggest: { npm: "pnpm {{args}}", npx: "pnpm dlx {{args}}", yarn: "pnpm {{args}}" }
+    tests:
+      match: ["npm install", "npx prettier --write .", "yarn add zod", "sh -c 'npm test'"]
+      no_match: ["pnpm install", "pnpm dlx create-vite"]
+
+  - id: uv-only
+    kind: action
+    from: { source: ~/.claude/CLAUDE.md, quote: "Python: `uv` を使用（pip/venvの直接操作はしない）" }
+    level: enforce
+    match: { program: [pip, pip3, poetry, pipenv, virtualenv] }
+    message: "Python は uv を使い、pip/venv を直接操作しない。依存追加は uv add、実行は uv run。"
+    tests:
+      match: ["pip install requests", "pip3 install -r requirements.txt", "poetry add requests"]
+      no_match: ["uv add requests", "uv run pytest"]
+
+  - id: python-module-pip-venv
+    kind: action
+    from: { source: ~/.claude/CLAUDE.md, quote: "Python: `uv` を使用（pip/venvの直接操作はしない）" }
+    level: enforce
+    match: { pattern: "\\bpython3?(\\.\\d+)?\\s+-m\\s+(pip|venv)\\b" }
+    message: "python -m pip / venv は使わず、uv add / uv venv を使う。"
+    tests:
+      match: ["python -m pip install requests", "python3 -m venv .venv"]
+      no_match: ["uv venv", "python -m pytest"]
+
+  - id: cli-replacements
+    kind: action
+    from: { source: ~/.claude/rules/use_cli.md, quote: "`cat` / `find` / `head` はBashから使わない（パイプの片側に置く場合も同じ）。" }
+    level: enforce
+    match: { program: [cat, find, head] }
+    message: "cat/find/head は使わない。cat は bat か Read ツール、find は fd か Glob、head は Read ツールの limit で代替する。tail は可。"
+    suggest: { cat: "bat --paging=never {{args}}", find: "fd {{args}}" }
+    tests:
+      match: ["cat README.md", "find . -name '*.md'", "git log | head -5"]
+      no_match: ["bat README.md", "fd -e md", "tail -20 log.txt"]
+
+  - id: human-only-git
+    kind: action
+    from: { source: ~/.claude/CLAUDE.md, quote: "実行が必要な場合はコマンド内容を提示し、ユーザー自身に `! <command>` で実行してもらうこと。" }
+    level: enforce
+    match: { program: [git], subcommand: [push, rebase, reset, clean] }
+    message: "破壊的な git 操作はエージェントが実行しない。コマンドを提示し、ユーザーに `! <command>` で実行してもらう（nono 内の git push は別ターミナルで）。"
+    tests:
+      match: ["git push origin main", "git -C repo push", "git rebase main", "git reset --hard HEAD~1", "git clean -fd"]
+      no_match: ["git status", "git commit -m 'fix: push 処理を修正'"]
+
+  - id: human-only-destructive
+    kind: action
+    from: { source: ~/.claude/CLAUDE.md, quote: "実行が必要な場合はコマンド内容を提示し、ユーザー自身に `! <command>` で実行してもらうこと。" }
+    level: enforce
+    match: { program: [rm, rmdir, sudo, ssh, scp] }
+    message: "削除・権限昇格・リモート操作はエージェントが実行しない。/tmp 配下の削除は ~/.claude/bin/rm-tmp を使い、それ以外はコマンドを提示してユーザーに `! <command>` で実行してもらう。"
+    tests:
+      match: ["rm -rf build", "sudo ls", "ssh host uptime", "scp a host:/tmp/"]
+      no_match: ["/Users/me/.claude/bin/rm-tmp /tmp/x", "git rm --cached foo"]

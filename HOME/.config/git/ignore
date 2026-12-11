@@ -119,3 +119,6 @@ graft/
 
 # archify
 .archify/
+
+# ratchet（.ratchet/checks.yaml は Raycast スニペットから各リポジトリに貼る）
+.ratchet/
