@@ -38,7 +38,7 @@
 "~/.codex/AGENTS.md" = { source = "../../../codex/AGENTS.md" }
 "~/.codex/agents" = { source = "../../../codex/agents" }
 "~/.codex/skills" = { source = "../../../codex/skills" }
-"~/.crit.config.json" = { source = "../../../crit/.crit.config.json" }
+"~/.config/crit/config.json" = { source = "../../../crit/.crit.config.json" }
 "~/.config/tuicr" = { source = "../../tuicr" }
 "~/.config/herdr" = { source = "../../herdr" }
 "~/.config/nono/profiles" = { source = "../../nono/profiles" }

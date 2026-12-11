@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""critのレビューファイル(~/.crit/reviews/*/review.json)から、未処理の指摘コメントを抽出する。
+"""critのレビューファイル(~/.local/state/crit/reviews/*/review.json)から、未処理の指摘コメントを抽出する。
 
 状態ファイル(デフォルト: ~/.config/review-lessons/state.json)に記録された
 セッションごとの watermark (最後に処理したコメントの created_at) より新しい
@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DEFAULT_REVIEWS_DIR = Path.home() / ".crit/reviews"
+DEFAULT_REVIEWS_DIR = Path.home() / ".local/state/crit/reviews"
 DEFAULT_STATE_PATH = Path.home() / ".config/review-lessons/state.json"
 
 # 修正側の「対応:」「見送り:」返信と、/crit でエージェントが返す対応報告は

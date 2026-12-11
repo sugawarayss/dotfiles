@@ -12,15 +12,22 @@
     "*.min.css",
     ".crit/"
   ],
-  "no_integration_check": false,
+  "no_integration_check": true,
   "no_open": false,
   "no_update_check": false,
-  "open_cmd": "",
+  "notify_on_round_ready": false,
+  "stale_review_days": 60,
+  "close_on_approve_after_ms": 3000,
+  "open_cmd": "/Users/sugawarayss/.claude/bin/crit-open",
   "output": "",
   "port": 0,
-  "prompts": {},
   "public_url": "",
   "quiet": false,
   "share_targets": [],
-  "vcs": ""
+  "vcs": "",
+  "live_cookie": "",
+  "live_cookie_file": "",
+  "live_cdp_url": "",
+  "prompts": {},
+  "hooks": {}
 }

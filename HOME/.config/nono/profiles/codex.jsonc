@@ -52,10 +52,10 @@
       // (claude-codeプロファイル側の実測でinsufficient_accessを確認)。同ディレクトリのOAuth
       // トークン(hosts.yml)は既にread許可済みなので、write追加による実質的なリスク増分は小さい。
       "~/.config/gh",
-      // critの実行状態(plan-sessions/reviews/exports等)。~/.crit配下はdotfiles外の
+      // critの実行状態(plan-sessions/reviews/exports等)。~/.local/state/crit配下はdotfiles外の
       // 実ディレクトリで、crit CLI(comment/share等)が読み書きするため必要
       // (claude-codeプロファイル側の実測でpath_not_grantedを確認)。秘密情報は含まない。
-      "$HOME/.crit",
+      "$HOME/.local/state/crit",
       // tuicrの永続レビューセッション保存先。~/.config/tuicrはdotfilesへのシンボリックリンクで
       // 設定ファイルのみカバーするため、実行時状態はここが別途必要
       // (claude-codeプロファイル側の実測でpath_not_grantedを確認)。
@@ -103,7 +103,7 @@
       // critのグローバル設定。auth_token(crit-web共有用)を平文で含むが、
       // crit share/crit pushは使わない運用のため許容してread許可(claude-codeプロファイル側の
       // 実測でpath_not_grantedを確認)。crit起動のたびにこのファイルの解決が必要。
-      "~/.crit.config.json",
+      "~/.config/crit/config.json",
       // ardia CLIの接続先(ポート・トークン)。トークンはArdiaの制御用で、起動ごとに変わる。
       "~/Library/Application Support/com.ardia.browser/Chromium/ArdiaControl.json"
     ],

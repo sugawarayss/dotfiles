@@ -5,7 +5,7 @@ description: crit（review-local/review-pr/手動レビュー含む）で過去�
 
 # Review Lessons
 
-critのレビューファイル（`~/.crit/reviews/*/review.json`）に溜まった指摘コメントは、放置すると「同じ指摘を毎回受けて毎回その場で直すだけ」で終わり、資産として蓄積されない。このスキルは、指摘の中から**繰り返し出ている・一般化する価値があるパターン**だけを抽出し、恒久的なルール（claude/rules、codex/skills/coding-rules）と横断メモリ（Obsidian）に昇格させる。
+critのレビューファイル（`~/.local/state/crit/reviews/*/review.json`）に溜まった指摘コメントは、放置すると「同じ指摘を毎回受けて毎回その場で直すだけ」で終わり、資産として蓄積されない。このスキルは、指摘の中から**繰り返し出ている・一般化する価値があるパターン**だけを抽出し、恒久的なルール（claude/rules、codex/skills/coding-rules）と横断メモリ（Obsidian）に昇格させる。
 
 ## 全体の流れ
 
