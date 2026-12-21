@@ -222,6 +222,7 @@ depends = [
   "bootstrap:claude-plugins",
   "bootstrap:crit",
   "bootstrap:quiet",
+  "bootstrap:leaf",
   "bootstrap:tirith",
   "bootstrap:herdr",
   "bootstrap:yazi",
@@ -273,6 +274,20 @@ run = "! command -v crit >/dev/null || crit install claude-code"
 [tasks."bootstrap:quiet"]
 description = "Claude Code 用の quiet-md スキルをインストール"
 run = "! command -v quiet >/dev/null || test -d ~/.claude/skills/quiet-md || npx -y skills add s1dashu/quiet-md -g -a claude-code -y"
+
+[tasks."bootstrap:leaf"]
+description = "leaf の状態をセットアップ"
+run = [
+  # leaf のスキルだけを書き出す。`leaf agent setup` は settings.json に ExitPlanMode のフックも足し、crit のプランレビューと二重に起動するため使わない
+  """
+  command -v leaf >/dev/null || exit 0
+  for skill in leaf leaf-plan leaf-review leaf-config leaf-sim leaf-design leaf-extensions; do
+    mkdir -p ~/.claude/skills/$skill && leaf agent skill $skill > ~/.claude/skills/$skill/SKILL.md
+  done
+  """,
+  # leaf browser で使う Terminal Browser をインストール。対話で確認されるため、入っていれば実行しない
+  "! command -v leaf >/dev/null || command -v terminal-browser >/dev/null || leaf browser setup",
+]
 
 # settings.json の PreToolUse(Bash) フックが呼ぶ ~/.claude/hooks/tirith-check.py を生成する。
 # 無いと全Bashがブロックされる。通常の `tirith setup claude-code` は settings.json が
