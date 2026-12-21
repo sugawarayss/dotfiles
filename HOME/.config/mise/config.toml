@@ -20,7 +20,8 @@ rust = "latest"
 scala = "latest"
 zig = "latest"
 # GitHub Actions用linter
-actionlint = "latest"
+# actionlint = "latest"
+arbitre = "latest"
 ghalint = "latest"
 zizmor = "latest"
 # CLI tools
