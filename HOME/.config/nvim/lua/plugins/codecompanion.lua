@@ -186,6 +186,9 @@ return {
           },
         },
       },
+      integrations = {
+        rex = { enabled = true },
+      },
       -- MCPHub 拡張機能設定
       extensions = {
         mcphub = {
