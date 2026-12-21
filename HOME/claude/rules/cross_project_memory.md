@@ -10,15 +10,17 @@
 - 新規ノートは `templates/claudecode-*.md`（`claudecode-feedback` / `claudecode-project` / `claudecode-reference` / `claudecode-knowledge`）のテンプレートを元に作成する。
 - カテゴリ（User / Feedback / Projects / Reference / Knowledge）の判断基準は内部メモリと同じ考え方を使う。
 
-## obsidian CLI を積極的に使う
+## quiet CLI で読み書きする
 
-`obsidian` コマンド（vault名: `obsidian_notes`）が使える環境では、生ファイルの直接編集より優先してこちらを使う。Obsidian アプリの索引（リンク・タグ・プロパティ）が即座に整合するため。
+vault は Quiet アプリでもトップフォルダ `obsidian_notes` として開いてあり、`quiet` コマンドで読み書きする（使い方の全体は `quiet-md` スキルと `quiet skill`）。生ファイルを直接編集しない。`quiet` はリンクの書き換え・版の保存・同時編集の検知をしてくれるため。パスは `obsidian_notes/ClaudeCode/...` の形で渡す（拡張子は省略可）。
 
-- 重複確認: 新規作成前に `obsidian search query="<keyword>" path="ClaudeCode"` や `obsidian backlinks path="ClaudeCode/..."` で既存ノートの有無・関連ノートを確認する。
-- 新規作成: `obsidian create vault=obsidian_notes path="ClaudeCode/Feedback/<name>.md" template=claudecode-feedback open` のようにテンプレート指定で作成する（`{{title}}` / `{{date}}` は自動解決される）。
-- 追記: 既存ノートへの追記は `obsidian append path="..." content="..."` を使い、上書きしない。
-- frontmatter 操作: `obsidian property:set name=<name> value=<value> path="..."`。
-- Obsidian アプリが起動しておらず CLI が使えない場合のみ、Read/Write/Edit による直接編集にフォールバックする。
+- 重複確認: 新規作成前に `quiet find <keyword> --in obsidian_notes/ClaudeCode` や `quiet links <note>`（被リンク）で既存ノートの有無・関連ノートを確認する。
+- 新規作成: `quiet new <name> --template claudecode-feedback --in obsidian_notes/ClaudeCode/Feedback` でテンプレートから作る（`.md` のまま作られる）。quiet 0.2.15 では frontmatter 内の `{{date}}` が埋まらず、`{{title}}` がテンプレート名になるため、続けて `quiet props <note> --set created=$(date +%F)` と `quiet set <note> '#1' --text <name>` で直す。`--md` に frontmatter を含めて渡すと崩れるので、frontmatter はテンプレートか `quiet props` で書く。
+- 追記: `quiet outline <note>` で見出しを確かめ、`quiet insert <note> --end-of '<見出し>' --md '...'`（末尾なら `--end`）で追記する。上書き（`replace`）はしない。
+- frontmatter 操作: `quiet props <note> --set <key>=<value>` / `--add tags=<tag>`。
+  - タイトルを直すまでの間、そのノートの見出しはテンプレート名（例: `claudecode-feedback`）のままになる。この間に別のノートを保存すると、その中の `[[claudecode-feedback]]` が作りかけのノートへのリンクに書き換わることがある。作成直後に必ず直す。
+- 既存の行の書き換え: 行内コード（`` ` ``）を含む文は `replace-text` だと `` \` `` とエスケープされる。`quiet blocks <note> --grep '<語>'` でrefを調べ、`quiet replace <note>#<ref> --md '...'` で段落ごと置き換える。書き換えた後は vault の `git diff` で意図しない変更がないか確かめる。
+- 書き込みは `saved … rev OLD → NEW` が出て完了。`stale_ref` / `stale_rev` が出たら読み直してやり直す。
 
 ## いつ書くか
 

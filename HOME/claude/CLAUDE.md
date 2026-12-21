@@ -30,7 +30,7 @@
 - Node: `pnpm` を使用（npm/yarnは使わない）
 - バージョン管理・タスク実行: `mise run`, `task`, `just`
 - GitHub操作: `gh` CLI
-- Obsidian vault操作: `obsidian` CLI（vault名 `obsidian_notes`）。[cross_project_memory](./rules/cross_project_memory.md) 参照
+- Obsidian vault操作: `quiet` CLI（Quietのトップフォルダ `obsidian_notes`。`quiet-md` スキル）。[cross_project_memory](./rules/cross_project_memory.md) 参照
 - プランレビュー: `crit`（`/crit` スキル経由。critセッションがなければ起動する）。起動時は `--no-open` を付け、出力されたレビューURL（`http://localhost:<port>`）を `rex split -b "$REX_BLOCK" --ratio 60 -- leaf browser --overlay "<url>"` でRexの右ペインにleafのWebKitブラウザとして開く（`--overlay` はRexペインの上に実ウィンドウを重ねる。ターミナル描画より行選択・コメント操作が確実）。Rex外（`$REX_BLOCK` 未設定）や失敗した場合は、URLをユーザーに伝える。
 - コード差分レビュー: `crit`（`crit-cli` スキルのCLI作法をベースに `review-local`/`execute-plan-and-pr` スキルで運用）。`crit --base-branch <base>` をバックグラウンドで起動し、`execute-plan-and-pr` はユーザーが Finish Review を押すまで待って自動継続する。`review-local` は指摘を投稿したらcritを開いたまま終わる。review-localは決着した自分の指摘を `確認:` の一言付きでresolveし、ユーザーの画面には未決着の指摘だけを残す（過去ラウンドのコメントが積み上がって確認が辛くなるのを防ぐため、tuicrから移行した）
 - PRレビュー: `crit`（`review-pr` スキル経由。`crit --pr <PR>` をバックグラウンドで起動し、`crit pull` で既存コメントを取り込んでからエージェントが `crit comment` で指摘を投稿する。ユーザーが Finish Review を押したら `crit push --dry-run` で送信内容を示し、送信方法（comment/approve/request-changes/送信しない）をユーザーに確認してから `crit push` する）

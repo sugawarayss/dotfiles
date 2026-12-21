@@ -199,6 +199,8 @@ post-defaults = [
 "brew-cask:docker-desktop" = "latest"
 "brew-cask:homerow" = "latest"
 "brew-cask:obsidian" = "latest"
+# Quiet（https://quiet.md）。quiet コマンドも /opt/homebrew/bin にリンクされる。brew の quiet cask は別アプリ
+"brew-cask:quiet-md" = "latest"
 "brew-cask:proton-pass" = "latest"
 "brew-cask:shottr" = "latest"
 "brew-cask:postman" = "latest"
@@ -219,6 +221,7 @@ depends = [
   "bootstrap:claude-mcp",
   "bootstrap:claude-plugins",
   "bootstrap:crit",
+  "bootstrap:quiet",
   "bootstrap:tirith",
   "bootstrap:herdr",
   "bootstrap:yazi",
@@ -264,6 +267,12 @@ done
 [tasks."bootstrap:crit"]
 description = "crit の claude-code 連携を設定"
 run = "! command -v crit >/dev/null || crit install claude-code"
+
+# quiet コマンドは brew-cask:quiet-md が入れる。スキルは quiet がないと動かないため、なければスキップする
+# 手順: https://github.com/s1dashu/quiet-md/blob/main/docs/AGENT_INSTALL.md
+[tasks."bootstrap:quiet"]
+description = "Claude Code 用の quiet-md スキルをインストール"
+run = "! command -v quiet >/dev/null || test -d ~/.claude/skills/quiet-md || npx -y skills add s1dashu/quiet-md -g -a claude-code -y"
 
 # settings.json の PreToolUse(Bash) フックが呼ぶ ~/.claude/hooks/tirith-check.py を生成する。
 # 無いと全Bashがブロックされる。通常の `tirith setup claude-code` は settings.json が

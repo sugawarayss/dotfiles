@@ -110,7 +110,7 @@ Skill内のパス条件に一致する参照をすべて読み、対象ファイ
 - バージョン管理・タスク実行: `mise run`, `task`, `just`
 - ファイル閲覧・検索・差分: `bat`, `eza`, `fd`, `sd`, `rg`, `jq`, `yq` を標準ツールより優先してよい
 - GitHub操作: `gh` CLI
-- Obsidian vault操作: `obsidian` CLI（vault名 `obsidian_notes`）
+- Obsidian vault操作: `quiet` CLI（Quietのトップフォルダ `obsidian_notes`。使い方は `quiet skill`）
 - プランレビュー: `crit`（`/crit` スキル経由。critセッションがなければ起動する）。
   起動時は `--no-open` を付け、レビューURLを
   `rex split -b "$REX_BLOCK" --ratio 60 -- leaf browser --overlay "<url>"` でRexの右ペインに開く。

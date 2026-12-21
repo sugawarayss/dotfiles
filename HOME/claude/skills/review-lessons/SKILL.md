@@ -51,7 +51,7 @@ python3 /Users/sugawarayss/.claude/skills/review-lessons/scripts/extract_comment
 書き込む前に、必ず以下を読んで内容が既にカバーされていないか確認する:
 - `claude/rules/*.md`(このリポジトリの `HOME/claude/rules/`)
 - `codex/skills/coding-rules/references/*.md`
-- Obsidian `ClaudeCode/Knowledge/` と `ClaudeCode/Feedback/` の一覧（`obsidian search query="<keyword>" path="ClaudeCode"` で関連ノートを探す）
+- Obsidian `ClaudeCode/Knowledge/` と `ClaudeCode/Feedback/` の一覧（`quiet find <keyword> --in obsidian_notes/ClaudeCode` で関連ノートを探す）
 
 既にカバーされている指摘は「頻度が高い＝既存ルールが機能している証拠」として扱い、新規追記はしない（頻度の記録が必要なら4.の提示時にその旨を一言添えるだけでよい）。
 
@@ -65,7 +65,7 @@ python3 /Users/sugawarayss/.claude/skills/review-lessons/scripts/extract_comment
 
 ### Obsidian
 
-`ClaudeCode/Knowledge/codex-implementation-common-review-findings.md` に代表される「レビュー指摘の一般化ノート」に追記する。関連ノートが無ければ [[cross_project_memory]] の手順で `claudecode-knowledge` テンプレートから新規作成する。新規作成した場合は `ClaudeCode/Knowledge/index.md` の一覧にも追記する。上書きはせず必ず追記(`obsidian append`)にする。
+`ClaudeCode/Knowledge/codex-implementation-common-review-findings.md` に代表される「レビュー指摘の一般化ノート」に追記する。関連ノートが無ければ [[cross_project_memory]] の手順で `claudecode-knowledge` テンプレートから新規作成する。新規作成した場合は `ClaudeCode/Knowledge/index.md` の一覧にも追記する。上書きはせず必ず追記(`quiet insert --end` / `--end-of '<見出し>'`)にする。
 
 ### claude/rules
 
