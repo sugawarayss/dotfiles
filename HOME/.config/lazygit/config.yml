@@ -1,12 +1,381 @@
 gui:
-  language: 'ja'
-  timeFormat: 2006-01-02 15:04:05 -07:00
-  nerdFontsVersion: '3'
-  border: 'rounded'
+  customIcons:
+    filenames: {}
+    extensions: {}
   showIcons: true
+  # メインウィンドウをスクロールする際にスクロールする行数
+  scrollHeight: 2
+  # 真であれば、メインウィンドウ内のコンテンツの下部をスクロールできるようにしてください。
+  scrollPastBottom: true
+  scrollOffMargin: 2
+  scrollOffBehavior: margin
+  # タブのスペース数
+  tabWidth: 4
+  # マウスイベントを有効化
+  mouseEvents: true
+  # # コミットを修正する際に警告を表示
+  skipAmendWarning: false
+  # フォーカスされたdiffから変更を破棄する際に警告を表示
+  skipDiscardChangeWarning: false
+  # stashをポップする際に警告を表示
+  skipStashWarning: false
+  # ステージングなしでコミットしようとすると警告を表示
+  skipNoStagedFileWarning: false
+  # 外部エディタを使用してコミットを書き直すときに警告を表示
+  skipRewordInEditorWarning: false
+  # チェックアウト時に確認なしで別のworktreeに切り替える
+  skipSwitchWorktreeOnCheckoutWarning: false
+  # フォーカスされたサイドウィンドウの高さを上げます。これにより、アコーディオンのような表示になります。
+  expandFocusedSidePanel: true
+  # 拡張されたサイドパネルが他のパネルに対しての高さの比率。他のパネルのn倍の高さです。`expandFocusedSidePanel`が有効な場合にのみ適用されます。
+  expandedSidePanelWeight: 2
+  # サイドパネルの表示しきれる以上の高さで表示しない
+  shrinkSidePanelsToContent: true
+  # サイドパネルの表示内容を定義
+  sidePanels:
+    - [status]
+    - [files, worktrees, submodules]
+    - [branches, remotes, tags]
+    - [commits, reflog]
+    - [stash]
+  # メインウィンドウが2つに分割される時(ステージング済みと非ステージング済みの両方の変更）の分割方法
+  # - 'horizontal': ウィンドウを水平に分割する
+  # - 'vertical': ウィンドウを縦に分割する
+  # - 'flexible': (default)ウィンドウが幅がある場合はウィンドウを横に分割し、そうでなければ縦に分割します
+  mainPanelSplitMode: flexible
+  # 画面が半画面モードになっているときの分割方法（'+'を一度押した後）
+  # - 'left': ウィンドウを横に分割する（左側はサイドパネル、右側はメインビュー）
+  # - 'top': ウィンドウを縦に分割する（上部にサイドパネル、下にメインビュー）
+  enlargedSideViewLocation: left
+  # 長い行を持つ差分(段落など)を改行して表示する
+  # falseの場合は、scrollLeft と scrollRight を使用してフォーカスされた差分を横に(H/Lキーで)スクロールできる
+  wrapLinesInDiffView: true
+  # diffをフォーカスすると、hunk選択モードを有効にする
+  useHunkModeInDiffView: true
+  # 表示言語('auto'|'en'|'zh-CN'|'zh-TW'|'pl'|'nl'|'ja'|'ko'|'ru'|'pt')
+  language: 'ja'
+  # 日時の形式
+  timeFormat: 2006-01-02 15:04:05 -07:00
+  shortTimeFormat: 15:04
+  # カラーモード('auto'|'dark'|'light')
+  colorScheme: auto
+  theme:
+    activeBorderColor:
+      - green
+      - bold
+    inactiveBorderColor:
+      - default
+    optionsTextColor:
+      - blue
+    selectedLineFgColor: []
+    inactiveViewSelectedLineBgColor: []
+    cherryPickedCommitBgColor:
+      - cyan
+    markedBaseCommitFgColor:
+      - blue
+    markedBaseCommitBgColor:
+      - yellow
+    unstagedChangesColor:
+      - red
+    defaultFgColor:
+      - default
+    authorColors: {}
+    branchColorPatterns: {}
+  darkTheme: {}
+  lightTheme: {}
+  commitLength:
+    show: true
+  showListFooter: true
+  showFileTree: true
+  showRootItemInFileTree: true
+  fileTreeSortOrder: mixed
+  fileTreeSortCaseSensitive: true
+  showNumstatInFilesView: true
+  # ランダムTipsを表示
+  showRandomTip: true
+  # コマンドログペインを表示
+  showCommandLog: true
+  showBottomLine: true
+  # ペインジャンプ用の数値ラベルを表示
+  showPanelJumps: true
+  # Nerd Fontのバージョン指定
+  nerdFontsVersion: '3'
+  showFileIcons: true
+  commitGraphStyle: auto
+  commitAuthorShotLength: 2
+  commitAuthorLongLength: 17
+  commitHashLength: 8
+  showBranchCommitHash: false
+  showDivergenceFromBaseBranch: none
+  commandLogSize: 10
+  splitDiff: auto
+  screenMode: normal
+  border: 'rounded'
+  animateExplosion: true
+  portraitMode: auto
+  portraitModeAutoMaxWidth: 84
+  filterMode: substring
+  spinner:
+    frames:
+      - ●∙∙
+      - ∙●∙
+      - ∙∙●
+      - ∙●∙
+    # スピナーの速度(ミリ秒)
+    rate: 180
+  statusPanelView: dashboard
+  switchToFilesAfterStashPop: true
+  switchToFilesAfterStashApply: true
+  switchTabsWithPanelJumpKeys: false
 git:
   diffRenderers:
     - colorArg: always
       command: hunk pager
+  commit:
+    signOff: false
+    autoWrapCommitMessage: true
+    autoWrapWidth: 72
+  merging:
+    manualCommit: false
+    args: ""
+    squashMergeMessage: Squash merge {{selectedRef}} into {{currentBranch}}
+  mainBranches:
+    - master
+    - main
+  skipHookPrefixes:
+    - WIP
+  autoFetch: true
+  autoRefresh: true
+  autoDetextExternalChanges: true
+  autoForwardBranches: onlyMainBranches
+  fetchAll: true
+  autoStageResolvedConflicts: true
+  branchLogCmd: git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --
+  allBranchesLogCmds:
+    - git log --graph --all --color=always --abbrev-commit --decorate --date=relative  --pretty=medium
+  ignoreWhitespaceInDiffView: false
+  diffContextSize: 3
+  renameSimilarityThreshold: 50
+  overrideGpg: false
+  disableForcePushing: false
+  commitPrefix: []
+  commitPrefixes: {}
+  branchPrefix: ""
+  parseEmoji: false
+  log:
+    order: topo-order
+    showGraph: always
+    showWhileGraph: false
+  localBranchSortOrder: date
+  remoteBranchSortOrder: date
+  truncateCopiedCommitHashesTo: 12
+worktree:
+  defaultPath: ""
+update:
+  method: prompt
+  days: 1
+refresher:
+  refreshInterval: 10
+  fetchInterval: 60
+  externalChangeCheckInterval: 2
+cofirmOnQuit: false
+quitOnTopLevelReturn: false
 os:
+  edit: ""
+  editAtLineAndWait: ""
+  editInTerminal: false
+  openDirInEditor: ""
   editPreset: 'nvim'
+  open: ""
+  openLink: ""
+  copyToClipboardCmd: ""
+  readFromClipboardCmd: ""
+  shellFunctionsFile: ""
+disableStartupPopups: false
+customCommands: []
+services: {}
+notARepository: prompt
+promptToReturnFromSubprocess: true
+keybinding:
+  universal:
+    quit: [q, <ctrl+c>]
+    suspendApp: <ctrl+z>
+    return: <esc>
+    quitWithoutChangingDirectory: Q
+    togglePanel: <tab>
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
+    prevPage: ","
+    nextPage: .
+    scrollLeft: H
+    scrollRight: L
+    gotoTop: [<, <home>]
+    gotoBottom: [">", <end>]
+    toggleRangeSelect: v
+    rangeSelectDown: <shift+down>
+    rangeSelectUp: <shift+up>
+    prevBlock: [<left>, h, <backtab>]
+    nextBlock: [<right>, l, <tab>]
+    jumpToBlock:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    focusMainView: "0"
+    jumpToFile: <ctrl+g>
+    jumpBack: [<alt+left>, <alt+b>]
+    jumpForward: [<alt+right>, <alt+f>]
+    nextMatch: "n"
+    prevMatch: "N"
+    startSearch: /
+    # <alt+left> on Mac
+    moveWordLeft: <ctrl+left>
+    # <alt+right> on Mac
+    moveWordRight: <ctrl+right>
+    # <alt+backspace> on Mac
+    backspaceWord: <ctrl+backspace>
+    # <alt+delete> on Mac
+    forwardDeleteWord: <ctrl+delete>
+    optionMenu: "?"
+    select: <space>
+    goInto: <enter>
+    confirm: <enter>
+    confirmMenu: <enter>
+    confirmSuggestion: <enter>
+    # <meta+enter> on Mac
+    confirmInEditor: [<ctrl+enter>, <ctrl+s>]
+    remove: d
+    new: "n"
+    newWorktree: w
+    edit: e
+    openFile: o
+    scrollUpMain: [<pgup>, K, <ctrl+u>]
+    scrollDownMain: [<pgdown>, J, <ctrl+d>]
+    executeShellCommand: ":"
+    createRebaseOptionsMenu: m
+    # 'Files' appended for legacy reasons
+    pushFiles: P
+    # 'Files' appended for legacy reasons
+    pullFiles: p
+    refresh: R
+    createPatchOptionsMenu: <ctrl+p>
+    nextTab: "]"
+    prevTab: "["
+    nextScreenMode: +
+    prevScreenMode: _
+    cycleDiffRenderers: "|"
+    cycleDiffRenderersReverse: \
+    undo: z
+    redo: Z
+    filteringMenu: <ctrl+s>
+    diffingMenu: [W, <ctrl+e>]
+    copyToClipboard: <ctrl+o>
+    openRecentRepos: <ctrl+r>
+    submitEditorText: <enter>
+    extrasMenu: "@"
+    toggleWhitespaceInDiffView: <ctrl+w>
+    increaseContextInDiffView: "}"
+    decreaseContextInDiffView: "{"
+    increaseRenameSimilarityThreshold: )
+    decreaseRenameSimilarityThreshold: (
+    openDiffTool: <ctrl+t>
+    editConfig: <alt+shift+c>
+    showCommitMessage: u
+  status:
+    checkForUpdate: u
+    recentRepos: <enter>
+    allBranchesLogGraph: a
+    allBranchesLogGraphReverse: A
+  files:
+    commitChanges: c
+    commitChangesWithoutHook: w
+    amendLastCommit: A
+    commitChangesWithEditor: C
+    findBaseCommitForFixup: <ctrl+f>
+    confirmDiscard: x
+    ignoreFile: i
+    refreshFiles: r
+    stashAllChanges: s
+    viewStashOptions: S
+    toggleStagedAll: a
+    viewResetOptions: D
+    fetch: f
+    toggleTreeView: "`"
+    openMergeOptions: M
+    openStatusFilter: <ctrl+b>
+    copyFileInfoToClipboard: "y"
+    collapseAll: "-"
+    expandAll: =
+  branches:
+    createPullRequest: o
+    viewPullRequestOptions: O
+    openPullRequestInBrowser: G
+    copyPullRequestURL: <ctrl+y>
+    checkoutBranchByName: c
+    forceCheckoutBranch: F
+    checkoutPreviousBranch: "-"
+    rebaseBranch: r
+    renameBranch: R
+    mergeIntoCurrentBranch: M
+    moveCommitsToNewBranch: "N"
+    viewGitFlowOptions: i
+    fastForward: f
+    createTag: T
+    pushTag: P
+    setUpstream: u
+    fetchRemote: f
+    addForkRemote: F
+    sortOrder: s
+  commits:
+    squashDown: s
+    renameCommit: r
+    renameCommitWithEditor: R
+    viewResetOptions: g
+    markCommitAsFixup: f
+    setFixupMessage: c
+    createFixupCommit: F
+    squashAboveCommits: S
+    moveDownCommit: [<ctrl+j>, <alt-down>]
+    moveUpCommit: [<ctrl+k>, <alt-up>]
+    amendToCommit: A
+    resetCommitAuthor: a
+    pickCommit: p
+    revertCommit: t
+    cherryPickCopy: C
+    pasteCommits: V
+    markCommitAsBaseForRebase: B
+    tagCommit: T
+    checkoutCommit: <space>
+    resetCherryPick: <ctrl+r>
+    copyCommitAttributeToClipboard: "y"
+    openLogMenu: <ctrl+l>
+    openInBrowser: o
+    openPullRequestInBrowser: G
+    viewBisectOptions: b
+    startInteractiveRebase: i
+    selectCommitsOfCurrentBranch: "*"
+  amendAttribute:
+    resetAuthor: a
+    setAuthor: A
+    addCoAuthor: c
+  stash:
+    popStash: g
+    renameStash: r
+  commitFiles:
+    checkoutCommitFile: c
+  main:
+    prevHunk: [<left>, h]
+    nextHunk: [<right>, l]
+    prevFile: "N"
+    nextFile: "n"
+    toggleSelectHunk: a
+    pickBothHunks: b
+    editSelectHunk: E
+    showOriginOfLine: <enter>
+  submodules:
+    init: i
+    update: u
+    bulkMenu: b
+  commitMessage:
+    commitMenu: <ctrl+o>
