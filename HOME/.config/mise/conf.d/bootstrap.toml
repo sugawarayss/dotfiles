@@ -178,6 +178,7 @@ post-defaults = [
 "brew:laishulu/homebrew/macism" = "latest"
 # "brew:railwaycat/emacsmacport/emacs-mac" = "latest"
 "brew:charmbracelet/tap/freeze" = "latest"
+"brew:deepanshumishraa/tap/leaf" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:font-annotation-mono" = "latest"
 "brew-cask:font-annotationmono-nerd-font" = "latest"
