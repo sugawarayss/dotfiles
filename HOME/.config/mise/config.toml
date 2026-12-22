@@ -96,6 +96,8 @@ antigravity-cli = "latest"
 "npm:deepsec" = "latest"
 "npm:impeccable" = "latest"
 "github:itsthecsguy/ratchet" = "latest"
+# Browser BookMark CLI
+"pipx:buku" = { version = "latest", uvx_args = "--python 3.15" }
 
 [settings]
 # .python-versionファイルを使用してPythonのバージョンを管理する場合、miseもそれに従う
