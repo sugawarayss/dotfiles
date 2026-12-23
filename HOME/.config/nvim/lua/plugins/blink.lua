@@ -9,16 +9,16 @@ return {
     end,
     init = function()
       -- 補完ウィンドウの枠
-      -- vim.opt.winborder = "rounded"
+      -- vim.opt.inborder = "rounded"
     end,
     opts = {
       -- 補完ソース
       sources = {
-        default = { "lsp", "path", "snippets", "buffer", "copilot", "ripgrep" },
+        default = { "lsp", "path", "snippets", "buffer", "copilot" },
         providers = {
           cmdline = {
             -- コマンドラインへの入力が2文字未満の場合は補完を無効にする
-            min_keyword_length = function(ctx)
+            min_keyord_length = function(ctx)
               if ctx.mode == "cmdline" and string.find(ctx.line, " ") == nil then
                 return 2
               end
@@ -41,40 +41,6 @@ return {
               return items
             end,
           },
-          -- プロジェクト全体から単語を補完
-          ripgrep = {
-            module = "blink-ripgrep",
-            name = "Ripgrep",
-            opts = {
-              prefx_min_len = 3,
-              project_root_marker = ".git",
-              fallback_to_regix_highlighting = true,
-              toggles = {
-                on_of = nil,
-                debug = nil,
-              },
-              backend = {
-                use = "ripgrep",
-                customize_icon_highlight = true,
-                ripgrep = {
-                  context_size = 5,
-                  max_filesize = "1M",
-                  project_root_fallback = true,
-                  search_casing = "--ignore-case",
-                  additional_rg_options = {},
-                  ignore_paths = {},
-                  additional_paths = {},
-                },
-              },
-              gitgrep = {
-                additional_gitgrep_options = {},
-              },
-            },
-          },
-          -- ecolog = {
-          --   name = "ecolog",
-          --   module = "ecolog.integrations.cmp.blink_cmp",
-          -- },
         },
       },
       snippets = { preset = "luasnip" },
@@ -195,7 +161,6 @@ return {
     opts_extend = { "sources.default" },
   },
   { "giuxtaposition/blink-cmp-copilot" },
-  { "mikavilpas/blink-ripgrep.nvim", version = "*" },
   {
     "onsails/lspkind.nvim",
     lazy = true,
