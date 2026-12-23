@@ -205,6 +205,32 @@ post-defaults = [
 "brew-cask:proton-pass" = "latest"
 "brew-cask:shottr" = "latest"
 "brew-cask:postman" = "latest"
+"brew:cairo" = "latest"
+"brew:fribidi" = "latest"
+"brew:gdk-pixbuf" = "latest"
+"brew:gettext" = "latest"
+"brew:graphite2" = "latest"
+"brew:harfbuzz" = "latest"
+"brew:icu4c@78" = "latest"
+"brew:jasper" = "latest"
+"brew:libdatrie" = "latest"
+"brew:libomp" = "latest"
+"brew:libraw" = "latest"
+"brew:librsvg" = "latest"
+"brew:libthai" = "latest"
+"brew:libuv" = "latest"
+"brew:lima" = "latest"
+"brew:little-cms2" = "latest"
+"brew:luv" = "latest"
+"brew:microsoft/mssql-release/msodbcsql18" = "latest"
+"brew:microsoft/mssql-release/mssql-tools18" = "latest"
+"brew:nspr" = "latest"
+"brew:nss" = "latest"
+"brew:pango" = "latest"
+"brew:pcre2" = "latest"
+"brew:largemodgames/spotatui/spotatui" = "latest"
+"brew:tree-sitter" = "latest"
+"brew:xz" = "latest"
 
 # caskがなくdmgのみ配布。更新時は version と sha256 を手で書き換える
 [bootstrap.packages."macos-app:codenotch"]
@@ -212,6 +238,14 @@ version = "1.28.0"
 url = "https://github.com/vinzdg/codenotch/releases/download/v{{version}}/Codenotch.dmg"
 sha256 = "09febc6d8854bb34de762452ab6f2d1852d0f767464ee80c857f817956264db0"
 artifact = "Codenotch.app"
+
+[bootstrap.brew.taps]
+"charmbracelet/tap" = "https://github.com/charmbracelet/homebrew-tap.git"
+"deepanshumishraa/tap" = "https://github.com/deepanshumishraa/homebrew-tap.git"
+"kbrdn1/tap" = "https://github.com/kbrdn1/homebrew-tap.git"
+"laishulu/homebrew" = "https://github.com/laishulu/homebrew-homebrew.git"
+"largemodgames/spotatui" = "https://github.com/largemodgames/homebrew-spotatui.git"
+"microsoft/mssql-release" = "https://github.com/microsoft/homebrew-mssql-release.git"
 
 # `mise bootstrap` の最後に毎回実行されるため、各タスクは冪等にする
 [tasks.bootstrap]
