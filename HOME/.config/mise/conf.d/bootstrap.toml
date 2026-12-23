@@ -228,7 +228,6 @@ post-defaults = [
 "brew:nss" = "latest"
 "brew:pango" = "latest"
 "brew:pcre2" = "latest"
-"brew:largemodgames/spotatui/spotatui" = "latest"
 "brew:tree-sitter" = "latest"
 "brew:xz" = "latest"
 
@@ -240,11 +239,15 @@ sha256 = "09febc6d8854bb34de762452ab6f2d1852d0f767464ee80c857f817956264db0"
 artifact = "Codenotch.app"
 
 [bootstrap.brew.taps]
+# charmbracelet/freeze
 "charmbracelet/tap" = "https://github.com/charmbracelet/homebrew-tap.git"
+# deepanshumishraa/tap/leaf
 "deepanshumishraa/tap" = "https://github.com/deepanshumishraa/homebrew-tap.git"
+# kbrdn1/gwm-cli
 "kbrdn1/tap" = "https://github.com/kbrdn1/homebrew-tap.git"
+# laishulu/macism
 "laishulu/homebrew" = "https://github.com/laishulu/homebrew-homebrew.git"
-"largemodgames/spotatui" = "https://github.com/largemodgames/homebrew-spotatui.git"
+# microsoft/mssql-release
 "microsoft/mssql-release" = "https://github.com/microsoft/homebrew-mssql-release.git"
 
 # `mise bootstrap` の最後に毎回実行されるため、各タスクは冪等にする
