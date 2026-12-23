@@ -51,7 +51,15 @@
         "take_snapshot",
         "type_text",
         "upload_file",
-        "wait_for"
+        "wait_for",
+        "get_css_styles",
+        "get_devtools_comments",
+        "resolve_devtools_comment",
+        "reveal_in_devtools",
+        "screencast_start",
+        "screencast_stop",
+        "set_logpoints",
+        "open_devtools"
       ],
       "command": "npx",
       "type": "stdio"
@@ -69,20 +77,6 @@
       "env": {
         "DEFAULT_MINIMUM_TOKENS": "128000"
       }
-    },
-    "graft": {
-      "args": [
-        "mcp"
-      ],
-      "autoApprove": [
-        "graft_find_code",
-        "graft_file_api",
-        "graft_check_freshness",
-        "graft_trace_calls",
-        "graft_find_all",
-        "graft_repo_map"
-      ],
-      "command": "graft"
     },
     "markitdown": {
       "args": [
@@ -122,7 +116,9 @@
         "browser_hover",
         "browser_select_option",
         "browser_tabs",
-        "browser_wait_for"
+        "browser_wait_for",
+        "browser_emulate_media",
+        "browser_find"
       ],
       "command": "npx"
     },
