@@ -44,7 +44,6 @@ return {
         use_treesitter = true,
         style = palette.syn.fun,
       },
-      -- FIXME: blank が正しく機能しないのはプラグインバグらしい。https://github.com/shellRaining/hlchunk.nvim/issues/123
       blank = {
         enable = true,
         chars = { "․" },
