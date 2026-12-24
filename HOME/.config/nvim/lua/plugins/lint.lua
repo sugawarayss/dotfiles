@@ -64,7 +64,7 @@ return {
       lua = { "luacheck" },
       json = { "jsonlint" },
       yaml = { "yamllint" },
-      yaml_github = { "actionlint", "zizmor" }, --, "ghalint" },
+      yaml_github = { "jactionlint", "zizmor" }, --, "ghalint" },
       dockerfile = { "hadolint" },
       perl = { "perlcritic", "perlinports" },
       php = { "php", "phpstan" },
